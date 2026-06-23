@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>Login MPLS — PKBM Tanda Genap</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --teal-dark:#0D3B38;--teal-mid:#155F59;--teal-light:#1E8077;
+  --sage:#6BAA8E;--sage-light:#C4E0D4;
+  --gold:#E8A838;--gold-light:#FBE9BB;
+  --cream:#FAFAF7;--warm-gray:#F2F0EB;
+  --text-dark:#1A2B29;--text-mid:#3D5552;--text-soft:#7A9490;
+  --white:#FFFFFF;
+  --red:#E05252;--red-light:#FDEAEA;
+  --accent: #E8A838;
+  --accent-light: #f5b93e;
+  --radius:14px;
+  --shadow-lg:0 20px 60px rgba(13,59,56,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#071F1D 0%,var(--teal-dark) 45%,var(--teal-mid) 100%);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;position:relative;overflow:hidden;
+}
+body::before{content:'';position:absolute;top:-100px;right:-100px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,0.03);}
+body::after{content:'';position:absolute;bottom:-80px;left:10%;width:240px;height:240px;border-radius:50%;background:rgba(232,168,56,0.07);}
+
+.login-card{
+  background:var(--white);
+  border-radius:20px;
+  box-shadow:var(--shadow-lg);
+  width:100%;
+  max-width:420px;
+  padding:2.5rem 2.25rem;
+  position:relative;
+  z-index:1;
+}
+.back-link{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.78rem;color:var(--text-soft);text-decoration:none;margin-bottom:1.25rem;}
+.back-link:hover{color:var(--teal-mid);}
+.brand{display:flex;flex-direction:column;align-items:center;margin-bottom:1.75rem;}
+.brand-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:0.85rem;box-shadow:0 6px 20px rgba(0,0,0,0.2);}
+.brand-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;color:var(--teal-dark);text-align:center;}
+.brand-sub{font-size:0.78rem;color:var(--text-soft);margin-top:3px;text-align:center;}
+.role-badge{display:inline-flex;align-items:center;gap:0.35rem;background:var(--warm-gray);color:var(--text-mid);border-radius:20px;padding:0.3rem 0.85rem;font-size:0.72rem;font-weight:600;margin-top:0.6rem;}
+
+.form-group{margin-bottom:1.1rem;}
+.form-label{display:block;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.72rem;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;}
+.passcode-input{width:100%;padding:0.85rem 1rem;border:2px solid var(--warm-gray);border-radius:10px;font-family:'Poppins',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:1px;color:var(--text-dark);text-align:center;transition:all 0.15s;text-transform:uppercase;}
+.passcode-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,0,0,0.05);}
+.passcode-input::placeholder{font-weight:400;letter-spacing:0;text-transform:none;font-size:0.85rem;}
+
+.login-btn{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--white);border:none;border-radius:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.92rem;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(0,0,0,0.15);}
+.login-btn:hover{transform:translateY(-1px);}
+.login-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+.message{margin-top:1rem;padding:0.75rem 1rem;border-radius:8px;font-size:0.82rem;display:none;align-items:center;gap:0.5rem;}
+.message.show{display:flex;}
+.message.error{background:var(--red-light);color:var(--red);}
+.message.success{background:#EAF7EF;color:var(--teal-mid);}
+.message.warning{background:var(--gold-light);color:#9a6c0a;}
+.message.loading{background:var(--warm-gray);color:var(--text-soft);}
+
+.divider{display:flex;align-items:center;gap:0.75rem;margin:1.5rem 0;color:var(--text-soft);font-size:0.72rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--warm-gray);}
+.help-text{text-align:center;font-size:0.75rem;color:var(--text-soft);line-height:1.6;}
+.help-text a{color:var(--teal-mid);font-weight:600;text-decoration:none;}
+
+.spinner{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin 0.6s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.footer-note{
+  position:absolute;
+  bottom:0.5rem;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:0.7rem;
+  color:rgba(255,255,255,0.35);
+  z-index:1;}
+</style>
+</head>
+<body>
+
+<div class="login-card">
+  <a href="index.html" class="back-link">← Kembali ke Halaman Utama</a>
+  <div class="brand">
+    <div class="brand-icon">🚩</div>
+    <div class="brand-title">Login MPLS</div>
+    <div class="brand-sub">PKBM Tanda Genap</div>
+    <span class="role-badge">Masa Pengenalan Lingkungan Sekolah</span>
+  </div>
+
+  <form id="login-form" onsubmit="handleLogin(event)">
+    <div class="form-group">
+      <label class="form-label">Passcode</label>
+      <input type="text" id="passcode-input" class="passcode-input" placeholder="Masukkan passcode MPLS" autocomplete="off" autofocus>
+    </div>
+    <button type="submit" class="login-btn" id="login-btn">Masuk</button>
+    <div class="message" id="message"></div>
+  </form>
+
+  <div class="divider">atau</div>
+  <div class="help-text">
+    Belum punya passcode MPLS?<br>Hubungi staf tata kelola PKBM setelah konfirmasi pembayaran.<br>
+    <a href="https://wa.me/6281234567890" target="_blank">WhatsApp Admin</a>
+  </div>
+</div>
+
+<div class="footer-note">© 2026 PKBM Tanda Genap — Sistem Akademik Terpadu</div>
+
+<script>
+const SUPABASE_URL = 'https://mgeptjvujojicqeqiqxd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Qa2sUPyNwcD_WlNAO-m6Zg_0mNfLM4N';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function showMessage(text, type) {
+  const el = document.getElementById('message');
+  el.innerHTML = text;
+  el.className = 'message show ' + type;
+}
+function setLoading(isLoading) {
+  const btn = document.getElementById('login-btn');
+  btn.disabled = isLoading;
+  btn.innerHTML = isLoading ? '<span class="spinner"></span> Memeriksa...' : 'Masuk';
+}
+
+async function handleLogin(event) {
+  event.preventDefault();
+  const inputPasscode = document.getElementById('passcode-input').value.trim();
+
+  if (!inputPasscode) {
+    showMessage('⚠️ Masukkan passcode terlebih dahulu.', 'error');
+    return;
+  }
+
+  setLoading(true);
+  showMessage('Memeriksa passcode...', 'loading');
+
+  try {
+    const { data, error } = await supabase
+      .from('mpls_entries')
+      .select('*')
+      .eq('mpls_passcode', inputPasscode)
+      .maybeSingle();
+
+    if (!data) {
+      showMessage('❌ Passcode tidak ditemukan. Periksa kembali atau hubungi admin.', 'error');
+      setLoading(false);
+      return;
+    }
+
+    localStorage.setItem('mpls-current-user', JSON.stringify(data));
+    showMessage('✅ Berhasil masuk! Mengarahkan ke dashboard...', 'success');
+    setTimeout(function() { window.location.href = 'dashboard-mpls.html'; }, 900);
+  } catch (err) {
+    console.error(err);
+    showMessage('❌ Terjadi kesalahan koneksi. Coba lagi sebentar.', 'error');
+    setLoading(false);
+  }
+}
+
+document.getElementById('passcode-input').addEventListener('input', function(e) {
+  e.target.value = e.target.value.toUpperCase();
+});
+
+</script>
+</body>
+</html>

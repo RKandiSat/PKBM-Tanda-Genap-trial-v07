@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>Dashboard Kepala PKBM — Tanda Genap</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark:#0D3B38;--teal-mid:#155F59;--teal-light:#1E8077;
+  --sage:#6BAA8E;--sage-light:#C4E0D4;
+  --gold:#E8A838;--gold-light:#FBE9BB;
+  --cream:#FAFAF7;--warm-gray:#F2F0EB;
+  --text-dark:#1A2B29;--text-mid:#3D5552;--text-soft:#7A9490;
+  --white:#FFFFFF;
+  --red:#E05252;--red-light:#FDEAEA;
+  --blue:#4A90D9;--blue-light:#EBF3FD;
+  --purple:#9B59B6;--purple-light:#F3EBF9;
+  --orange:#E8873A;--orange-light:#FEF0E3;
+  --indigo:#3F5FC4;--indigo-light:#E8ECFA;
+  --radius:14px;
+  --shadow-sm:0 2px 8px rgba(13,59,56,0.08);
+  --shadow-md:0 6px 24px rgba(13,59,56,0.13);
+  --shadow-lg:0 16px 48px rgba(13,59,56,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;display:flex;}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;left:0;top:0;width:250px;height:100vh;background:linear-gradient(180deg,#071F1D 0%,var(--teal-dark) 50%,#0a2e2b 100%);display:flex;flex-direction:column;z-index:100;box-shadow:4px 0 24px rgba(0,0,0,0.2);}
+.sidebar-top{padding:1.5rem 1.25rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.sidebar-brand{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;}
+.sidebar-brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),#f0c030);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;box-shadow:0 4px 12px rgba(232,168,56,0.4);}
+.sidebar-brand-name{font-family:'Poppins',sans-serif;font-weight:800;font-size:0.85rem;color:var(--white);line-height:1.2;}
+.sidebar-brand-sub{font-size:0.62rem;color:rgba(255,255,255,0.4);font-weight:400;margin-top:1px;}
+.sidebar-profile{display:flex;align-items:center;gap:0.75rem;padding:0.85rem;background:rgba(255,255,255,0.06);border-radius:10px;border:1px solid rgba(255,255,255,0.08);}
+.sidebar-profile-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f5b93e);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:0.9rem;color:var(--teal-dark);flex-shrink:0;box-shadow:0 2px 8px rgba(232,168,56,0.3);}
+.sidebar-profile-name{font-size:0.8rem;font-weight:600;color:var(--white);line-height:1.2;}
+.sidebar-profile-role{font-size:0.62rem;color:var(--gold);margin-top:1px;font-weight:500;}
+.sidebar-nav{flex:1;padding:0.85rem 0.75rem;overflow-y:auto;}
+.nav-section-label{font-family:'Poppins',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:0.65rem 0.6rem 0.3rem;margin-top:0.35rem;}
+.nav-item{display:flex;align-items:center;gap:0.7rem;padding:0.62rem 0.75rem;border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:2px;color:rgba(255,255,255,0.55);font-size:0.8rem;position:relative;}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:var(--white);}
+.nav-item.active{background:linear-gradient(90deg,var(--gold),#f5b93e);color:var(--teal-dark);font-weight:700;box-shadow:0 4px 12px rgba(232,168,56,0.3);}
+.nav-icon{font-size:1rem;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--red);color:white;border-radius:20px;padding:0.1rem 0.45rem;font-size:0.6rem;font-weight:700;}
+.nav-item.active .nav-badge{background:rgba(13,59,56,0.3);color:var(--teal-dark);}
+.sidebar-bottom{padding:0.75rem;border-top:1px solid rgba(255,255,255,0.08);}
+.logout-btn{display:flex;align-items:center;gap:0.65rem;padding:0.6rem 0.75rem;border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.35);font-size:0.8rem;transition:all 0.15s;width:100%;background:none;border:none;text-align:left;}
+.logout-btn:hover{background:rgba(248,113,113,0.1);color:var(--red);}
+
+/* ── MAIN ── */
+.main{margin-left:250px;flex:1;min-height:100vh;display:flex;flex-direction:column;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--white);border-bottom:1px solid rgba(13,59,56,0.07);padding:0.85rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm);}
+.topbar-left{display:flex;flex-direction:column;}
+.topbar-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--text-dark);}
+.topbar-sub{font-size:0.72rem;color:var(--text-soft);margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:0.6rem;}
+.topbar-pill{background:var(--warm-gray);border-radius:20px;padding:0.3rem 0.75rem;font-size:0.72rem;color:var(--text-mid);font-weight:500;}
+.topbar-pill.gold{background:var(--gold-light);color:#9a6c0a;}
+.topbar-pill.teal{background:rgba(21,95,89,0.1);color:var(--teal-mid);}
+
+/* ── CONTENT ── */
+.content{padding:1.75rem 2rem 3rem;flex:1;}
+
+/* ── HERO BANNER ── */
+.hero{background:linear-gradient(135deg,#071F1D 0%,var(--teal-dark) 40%,var(--teal-mid) 75%,var(--teal-light) 100%);border-radius:var(--radius);padding:2rem 2.5rem;margin-bottom:1.75rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.03);}
+.hero::after{content:'';position:absolute;bottom:-50px;left:35%;width:200px;height:200px;border-radius:50%;background:rgba(232,168,56,0.08);}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;}
+.hero-text{}
+.hero-eyebrow{font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;}
+.hero-name{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.75rem;color:var(--white);line-height:1.15;margin-bottom:0.4rem;}
+.hero-name span{color:var(--gold);}
+.hero-sub{font-size:0.82rem;color:rgba(255,255,255,0.55);max-width:480px;line-height:1.6;}
+.hero-stats{display:flex;gap:0.85rem;flex-shrink:0;flex-wrap:wrap;}
+.hero-stat{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:0.85rem 1.25rem;text-align:center;min-width:80px;}
+.hero-stat-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;color:var(--gold);line-height:1;}
+.hero-stat-label{font-size:0.62rem;color:rgba(255,255,255,0.5);margin-top:3px;line-height:1.3;}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:1rem;}
+.kpi-grid-2{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem;}
+.kpi-card{background:var(--white);border-radius:var(--radius);padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm);border:2px solid transparent;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.kpi-card.c-teal::before{background:var(--teal-mid);}
+.kpi-card.c-gold::before{background:var(--gold);}
+.kpi-card.c-blue::before{background:var(--blue);}
+.kpi-card.c-sage::before{background:var(--sage);}
+.kpi-card.c-red::before{background:var(--red);}
+.kpi-card.c-purple::before{background:var(--purple);}
+.kpi-card.c-orange::before{background:var(--orange);}
+.kpi-card.c-indigo::before{background:var(--indigo);}
+.kpi-card.c-dark::before{background:var(--teal-dark);}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.kpi-card.active{border-color:var(--gold);box-shadow:0 6px 24px rgba(232,168,56,0.22);}
+.kpi-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:0.65rem;}
+.kpi-card.c-teal  .kpi-icon{background:rgba(21,95,89,0.1);}
+.kpi-card.c-gold  .kpi-icon{background:var(--gold-light);}
+.kpi-card.c-blue  .kpi-icon{background:var(--blue-light);}
+.kpi-card.c-sage  .kpi-icon{background:var(--sage-light);}
+.kpi-card.c-red   .kpi-icon{background:var(--red-light);}
+.kpi-card.c-purple.kpi-icon{background:var(--purple-light);}
+.kpi-card.c-orange .kpi-icon{background:var(--orange-light);}
+.kpi-card.c-indigo .kpi-icon{background:var(--indigo-light);}
+.kpi-card.c-dark  .kpi-icon{background:rgba(13,59,56,0.1);}
+.kpi-label{font-size:0.62rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-soft);margin-bottom:0.25rem;}
+.kpi-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;line-height:1;margin-bottom:0.2rem;}
+.kpi-card.c-teal  .kpi-val{color:var(--teal-mid);}
+.kpi-card.c-gold  .kpi-val{color:#C8860E;}
+.kpi-card.c-blue  .kpi-val{color:var(--blue);}
+.kpi-card.c-sage  .kpi-val{color:var(--sage);}
+.kpi-card.c-red   .kpi-val{color:var(--red);}
+.kpi-card.c-purple .kpi-val{color:var(--purple);}
+.kpi-card.c-orange .kpi-val{color:var(--orange);}
+.kpi-card.c-indigo .kpi-val{color:var(--indigo);}
+.kpi-card.c-dark  .kpi-val{color:var(--teal-dark);}
+.kpi-sub{font-size:0.64rem;color:var(--text-soft);}
+.kpi-trend{position:absolute;top:0.75rem;right:0.75rem;font-size:0.65rem;font-weight:700;padding:0.15rem 0.45rem;border-radius:20px;}
+.kpi-trend.up{background:#EAF7EF;color:var(--sage);}
+.kpi-trend.down{background:var(--red-light);color:var(--red);}
+.kpi-trend.flat{background:var(--warm-gray);color:var(--text-soft);}
+
+/* ── MAIN PANEL ── */
+.panel{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden;}
+.panel-header{background:linear-gradient(90deg,#071F1D,var(--teal-dark),var(--teal-mid));padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.ph-left{display:flex;align-items:center;gap:0.85rem;}
+.ph-icon{font-size:1.5rem;}
+.ph-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;color:var(--white);}
+.ph-sub{font-size:0.73rem;color:rgba(255,255,255,0.5);margin-top:1px;}
+.ph-btn{background:var(--gold);color:var(--teal-dark);border:none;border-radius:8px;padding:0.5rem 1rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.75rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;flex-shrink:0;}
+.ph-btn:hover{background:#f0c030;transform:scale(1.03);}
+.panel-body{padding:1.5rem;}
+
+/* ── SHARED COMPONENTS ── */
+.section-bar{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.8rem;color:var(--text-mid);margin-bottom:0.85rem;display:flex;align-items:center;gap:0.5rem;}
+.section-bar::after{content:'';flex:1;height:1px;background:var(--warm-gray);}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin-bottom:1.25rem;}
+.sum-box{background:var(--warm-gray);border-radius:10px;padding:1rem;text-align:center;}
+.sum-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;line-height:1;margin-bottom:0.2rem;}
+.sum-label{font-size:0.68rem;color:var(--text-soft);}
+.data-table{width:100%;border-collapse:collapse;font-size:0.81rem;}
+.data-table th{background:linear-gradient(90deg,var(--teal-dark),var(--teal-mid));color:white;padding:0.55rem 0.85rem;text-align:left;font-size:0.68rem;letter-spacing:0.05em;white-space:nowrap;}
+.data-table td{padding:0.58rem 0.85rem;border-bottom:1px solid var(--warm-gray);vertical-align:middle;}
+.data-table tr:hover td{background:var(--warm-gray);}
+.data-table tr:last-child td{border-bottom:none;}
+.badge{display:inline-block;padding:0.18rem 0.55rem;border-radius:20px;font-size:0.63rem;font-weight:700;}
+.bg{background:#EAF7EF;color:var(--sage);}
+.bb{background:var(--blue-light);color:var(--blue);}
+.by{background:var(--gold-light);color:#C8860E;}
+.br{background:var(--red-light);color:var(--red);}
+.bp{background:var(--purple-light);color:var(--purple);}
+.bd{background:rgba(13,59,56,0.1);color:var(--teal-mid);}
+.avatar-sm{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal-mid),var(--sage));display:inline-flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.68rem;color:white;flex-shrink:0;}
+.td-name{display:flex;align-items:center;gap:0.5rem;}
+.pbar{display:flex;align-items:center;gap:0.45rem;}
+.pbar-track{flex:1;height:5px;background:var(--sage-light);border-radius:999px;overflow:hidden;min-width:50px;}
+.pbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal-mid),var(--sage));}
+.pbar-pct{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.7rem;color:var(--teal-mid);min-width:30px;text-align:right;}
+.filter-bar{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;}
+.search-input{background:var(--white);border:1px solid var(--sage-light);color:var(--text-dark);padding:0.35rem 0.75rem;border-radius:8px;font-size:0.75rem;flex:1;min-width:160px;}
+.search-input:focus{outline:none;border-color:var(--teal-light);}
+.filter-select{background:var(--white);border:1px solid var(--sage-light);color:var(--text-mid);padding:0.35rem 0.65rem;border-radius:8px;font-size:0.75rem;cursor:pointer;}
+.info-note{border-radius:8px;padding:0.75rem 1rem;font-size:0.78rem;margin-bottom:1rem;display:flex;gap:0.5rem;align-items:flex-start;}
+.info-note.gold{background:var(--gold-light);border:1px solid rgba(232,168,56,0.3);color:#7a5000;}
+.info-note.blue{background:var(--blue-light);border:1px solid rgba(74,144,217,0.25);color:#1a4d8a;}
+.info-note.green{background:#EAF7EF;border:1px solid var(--sage-light);color:var(--teal-mid);}
+.action-btn{background:var(--warm-gray);border:none;border-radius:6px;padding:0.28rem 0.6rem;font-size:0.7rem;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.15s;margin-right:0.2rem;}
+.action-btn:hover{background:var(--teal-mid);color:white;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;}
+.card-box{background:var(--warm-gray);border-radius:10px;padding:1.25rem;}
+.card-box-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.82rem;color:var(--text-dark);margin-bottom:0.75rem;}
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:0.78rem;}
+.metric-row:last-child{border-bottom:none;}
+.metric-label{color:var(--text-soft);}
+.metric-val{font-weight:600;color:var(--text-dark);}
+.vine-track{height:8px;background:var(--sage-light);border-radius:999px;overflow:hidden;margin-top:0.35rem;}
+.vine-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal-mid),var(--sage));transition:width 0.6s;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🎓</div>
+      <div>
+        <div class="sidebar-brand-name">PKBM Tanda Genap</div>
+        <div class="sidebar-brand-sub">Portal Kepala Sekolah</div>
+      </div>
+    </div>
+    <div class="sidebar-profile">
+      <div class="sidebar-profile-avatar">KS</div>
+      <div>
+        <div class="sidebar-profile-name">Dr. Kusuma Wardhana</div>
+        <div class="sidebar-profile-role">👔 Kepala PKBM</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Ringkasan</div>
+    <div class="nav-item active" onclick="showPanel(0)" id="nav-0"><span class="nav-icon">📊</span> Statistik PKBM</div>
+
+    <div class="nav-section-label">Data Utama</div>
+    <div class="nav-item" onclick="showPanel(1)" id="nav-1"><span class="nav-icon">👩‍🏫</span> Data Tutor</div>
+    <div class="nav-item" onclick="showPanel(2)" id="nav-2"><span class="nav-icon">👨‍🎓</span> Data Siswa<span class="nav-badge">68</span></div>
+    <div class="nav-item" onclick="showPanel(3)" id="nav-3"><span class="nav-icon">🎒</span> Program Pendidikan</div>
+
+    <div class="nav-section-label">Keuangan & Akademik</div>
+    <div class="nav-item" onclick="showPanel(4)" id="nav-4"><span class="nav-icon">💰</span> Laporan Keuangan</div>
+    <div class="nav-item" onclick="showPanel(5)" id="nav-5"><span class="nav-icon">📈</span> Evaluasi Akademik</div>
+
+    <div class="nav-section-label">Kelembagaan</div>
+    <div class="nav-item" onclick="showPanel(6)" id="nav-6"><span class="nav-icon">🏆</span> Akreditasi</div>
+    <div class="nav-item" onclick="showPanel(7)" id="nav-7"><span class="nav-icon">📋</span> Laporan Bulanan</div>
+    <div class="nav-item" onclick="showPanel(8)" id="nav-8"><span class="nav-icon">👔</span> Profil Ketua PKBM</div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="logout-btn" onclick="goHome()"><span>🚪</span> Keluar</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title" id="topbar-title">Statistik PKBM</div>
+      <div class="topbar-sub">Tahun Ajaran 2026–2027 · Semester Ganjil</div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-pill teal">🌿 PKBM Tanda Genap</span>
+      <span class="topbar-pill">📅 Okt 2026</span>
+      <span class="topbar-pill gold">👔 Kepala PKBM</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-eyebrow">Selamat datang, Kepala PKBM 👋</div>
+          <div class="hero-name">Dr. <span>Kusuma Wardhana</span></div>
+          <div class="hero-sub">Pantau seluruh kinerja akademik, keuangan, dan kelembagaan PKBM Tanda Genap dari satu dashboard terpadu.</div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-val">68</div><div class="hero-stat-label">Peserta<br>Didik</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">8</div><div class="hero-stat-label">Tutor<br>Aktif</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">72%</div><div class="hero-stat-label">Progres<br>Belajar</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">B+</div><div class="hero-stat-label">Akreditasi<br>Saat Ini</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI ROW 1 -->
+    <div class="kpi-grid">
+      <div class="kpi-card c-teal active" id="card-0" onclick="showPanel(0)">
+        <div class="kpi-trend up">▲ 12%</div>
+        <div class="kpi-icon">📊</div>
+        <div class="kpi-label">Statistik PKBM</div>
+        <div class="kpi-val">68</div>
+        <div class="kpi-sub">Peserta didik aktif</div>
+      </div>
+      <div class="kpi-card c-gold" id="card-1" onclick="showPanel(1)">
+        <div class="kpi-trend flat">→ Stabil</div>
+        <div class="kpi-icon">👩‍🏫</div>
+        <div class="kpi-label">Data Tutor</div>
+        <div class="kpi-val">8</div>
+        <div class="kpi-sub">7 aktif · 1 cuti</div>
+      </div>
+      <div class="kpi-card c-blue" id="card-2" onclick="showPanel(2)">
+        <div class="kpi-trend up">▲ 8%</div>
+        <div class="kpi-icon">👨‍🎓</div>
+        <div class="kpi-label">Data Siswa</div>
+        <div class="kpi-val">68</div>
+        <div class="kpi-sub">3 paket berjalan</div>
+      </div>
+      <div class="kpi-card c-sage" id="card-3" onclick="showPanel(3)">
+        <div class="kpi-trend flat">→ 3 Paket</div>
+        <div class="kpi-icon">🎒</div>
+        <div class="kpi-label">Program Pendidikan</div>
+        <div class="kpi-val">3</div>
+        <div class="kpi-sub">Paket A, B & C</div>
+      </div>
+      <div class="kpi-card c-red" id="card-4" onclick="showPanel(4)">
+        <div class="kpi-trend up">▲ 5%</div>
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-label">Lap. Keuangan</div>
+        <div class="kpi-val">92%</div>
+        <div class="kpi-sub">Realisasi anggaran</div>
+      </div>
+    </div>
+
+    <!-- KPI ROW 2 -->
+    <div class="kpi-grid-2">
+      <div class="kpi-card c-purple" id="card-5" onclick="showPanel(5)">
+        <div class="kpi-trend up">▲ 4%</div>
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-label">Evaluasi Akademik</div>
+        <div class="kpi-val">82</div>
+        <div class="kpi-sub">Rata-rata nilai ujian</div>
+      </div>
+      <div class="kpi-card c-orange" id="card-6" onclick="showPanel(6)">
+        <div class="kpi-trend up">▲ Target A</div>
+        <div class="kpi-icon">🏆</div>
+        <div class="kpi-label">Akreditasi</div>
+        <div class="kpi-val">B+</div>
+        <div class="kpi-sub">Perpanjangan 2027</div>
+      </div>
+      <div class="kpi-card c-indigo" id="card-7" onclick="showPanel(7)">
+        <div class="kpi-trend flat">→ Okt 2026</div>
+        <div class="kpi-icon">📋</div>
+        <div class="kpi-label">Laporan Bulanan</div>
+        <div class="kpi-val">10</div>
+        <div class="kpi-sub">Laporan tersedia</div>
+      </div>
+      <div class="kpi-card c-dark" id="card-8" onclick="showPanel(8)">
+        <div class="kpi-icon">👔</div>
+        <div class="kpi-label">Profil Ketua PKBM</div>
+        <div class="kpi-val" style="font-size:1rem;">Dr. KW</div>
+        <div class="kpi-sub">Lihat profil lengkap</div>
+      </div>
+    </div>
+
+    <!-- PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="ph-left">
+          <div class="ph-icon" id="ph-icon">📊</div>
+          <div>
+            <div class="ph-title" id="ph-title">Statistik PKBM</div>
+            <div class="ph-sub" id="ph-sub">Ringkasan kinerja PKBM Tanda Genap semester ini</div>
+          </div>
+        </div>
+        <button class="ph-btn" id="ph-btn" onclick="panelAction()">⬇ Export</button>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var PANELS = [
+  { icon:'📊', title:'Statistik PKBM',       sub:'Ringkasan kinerja PKBM Tanda Genap semester ini',    btn:'⬇ Export', render:renderStatistik },
+  { icon:'👩‍🏫', title:'Data Tutor',           sub:'8 tutor aktif mengajar semester ini',                btn:'+ Tambah Tutor', render:renderTutor },
+  { icon:'👨‍🎓', title:'Data Siswa',           sub:'68 peserta didik terdaftar aktif',                  btn:'+ Tambah Siswa', render:renderSiswa },
+  { icon:'🎒', title:'Program Pendidikan',    sub:'Paket A, B, C — kurikulum & struktur program',       btn:'📄 Lihat Kurikulum', render:renderProgram },
+  { icon:'💰', title:'Laporan Keuangan',      sub:'Realisasi anggaran dan arus kas semester ini',       btn:'⬇ Export Excel', render:renderKeuangan },
+  { icon:'📈', title:'Evaluasi Akademik',     sub:'Analisis hasil belajar dan ketuntasan seluruh kelas', btn:'⬇ Export Laporan', render:renderEvaluasi },
+  { icon:'🏆', title:'Akreditasi',            sub:'Status, dokumen, dan rencana peningkatan akreditasi', btn:'📄 Lihat Dokumen', render:renderAkreditasi },
+  { icon:'📋', title:'Laporan Bulanan',       sub:'Rekap kegiatan dan capaian per bulan',               btn:'⬇ Download', render:renderLaporan },
+  { icon:'👔', title:'Profil Ketua PKBM',     sub:'Biodata, visi-misi, dan kontak resmi',               btn:'✏ Edit Profil', render:renderProfil },
+];
+
+var SISWA = [
+  { id:'2026001', nama:'Ahmad Fauzi',     paket:'Paket A', kelas:'Kelas 6', lokasi:'Ciracas',     mpls:100, progres:85, nilai:88, bayar:'Lunas' },
+  { id:'2026002', nama:'Budi Santoso',    paket:'Paket A', kelas:'Kelas 5', lokasi:'Cimanggis',   mpls:80,  progres:60, nilai:78, bayar:'Cicil' },
+  { id:'2026003', nama:'Citra Dewi',      paket:'Paket B', kelas:'Kelas 8', lokasi:'Serpong',     mpls:100, progres:92, nilai:90, bayar:'Lunas' },
+  { id:'2026004', nama:'Diana Putri',     paket:'Paket A', kelas:'Kelas 6', lokasi:'Ciracas',     mpls:40,  progres:45, nilai:65, bayar:'Belum' },
+  { id:'2026005', nama:'Eko Prasetyo',    paket:'Paket C', kelas:'IPS',     lokasi:'Serpong',     mpls:100, progres:78, nilai:83, bayar:'Lunas' },
+  { id:'2026006', nama:'Fitri Handayani', paket:'Paket B', kelas:'Kelas 7', lokasi:'Pondok Ungu', mpls:20,  progres:30, nilai:58, bayar:'Belum' },
+  { id:'2026007', nama:'Guntur Wibowo',   paket:'Paket A', kelas:'Kelas 4', lokasi:'Cimanggis',   mpls:60,  progres:55, nilai:72, bayar:'Lunas' },
+  { id:'2026008', nama:'Hani Susanti',    paket:'Paket C', kelas:'IPA',     lokasi:'Pondok Ungu', mpls:100, progres:95, nilai:96, bayar:'Lunas' },
+];
+
+var TUTOR = [
+  { id:'T001', nama:'Ahmad Hidayat',   jabatan:'Koordinator Akademik', mapel:'PKn & IPS',        paket:'B & C', kelas:3, nilai:88, status:'Aktif' },
+  { id:'T002', nama:'Siti Rahma',      jabatan:'Tutor Senior',         mapel:'Matematika & IPA', paket:'A & B', kelas:2, nilai:85, status:'Aktif' },
+  { id:'T003', nama:'Dian Pratiwi',    jabatan:'Tutor',                mapel:'Bahasa Indonesia', paket:'Semua', kelas:4, nilai:90, status:'Aktif' },
+  { id:'T004', nama:'Rizky Nugraha',   jabatan:'Tutor',                mapel:'IPS & PKn',        paket:'C',     kelas:2, nilai:82, status:'Aktif' },
+  { id:'T005', nama:'Maya Sari',       jabatan:'Tutor',                mapel:'Agama Islam',      paket:'Semua', kelas:3, nilai:91, status:'Aktif' },
+  { id:'T006', nama:'Benny Kusuma',    jabatan:'Tutor',                mapel:'Seni Budaya',      paket:'A & B', kelas:2, nilai:79, status:'Aktif' },
+  { id:'T007', nama:'Lestari Wulan',   jabatan:'Tutor',                mapel:'PJOK',             paket:'A',     kelas:1, nilai:83, status:'Aktif' },
+  { id:'T008', nama:'Hendra Putra',    jabatan:'Tutor Bantu',          mapel:'Matematika',       paket:'A',     kelas:1, nilai:76, status:'Cuti'  },
+];
+
+function rupiah(n){return 'Rp '+n.toLocaleString('id-ID');}
+function initials(n){return n.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();}
+function mkBar(pct,color){return '<div class="pbar"><div class="pbar-track"><div class="pbar-fill" style="width:'+pct+'%;'+(color?'background:'+color:'')+'"></div></div><div class="pbar-pct">'+pct+'%</div></div>';}
+function mkSum(val,label,color){return '<div class="sum-box"><div class="sum-val" style="color:'+color+';">'+val+'</div><div class="sum-label">'+label+'</div></div>';}
+
+function showPanel(i) {
+  for (var j=0;j<9;j++){
+    var c=document.getElementById('card-'+j);
+    var n=document.getElementById('nav-'+j);
+    if(c)c.classList.toggle('active',j===i);
+    if(n)n.classList.toggle('active',j===i);
+  }
+  var p=PANELS[i];
+  document.getElementById('ph-icon').textContent=p.icon;
+  document.getElementById('ph-title').textContent=p.title;
+  document.getElementById('ph-sub').textContent=p.sub;
+  document.getElementById('ph-btn').textContent=p.btn;
+  document.getElementById('topbar-title').textContent=p.title;
+  document.getElementById('panel-body').innerHTML='';
+  p.render(document.getElementById('panel-body'));
+}
+function panelAction(){alert('Fitur export/aksi segera tersedia.');}
+window.onload = function() {
+    var user = JSON.parse(localStorage.getItem('current-user') || 'null');
+    if (!user) {
+        window.location.href = 'login-tutor.html'; // change filename per dashboard
+        return;
+    }
+    showPanel(0);
+};
+
+// ── 0. STATISTIK PKBM ──
+function renderStatistik(body) {
+  var html = '<div class="info-note green">✅ <span>Data diperbarui secara berkala. Semua angka mencerminkan kondisi semester ganjil 2026–2027.</span></div>'
+    + '<div class="summary-grid">'
+    + mkSum(68,'Total Siswa','var(--teal-mid)')
+    + mkSum(8,'Total Tutor','var(--gold)')
+    + mkSum(5,'Rombel Aktif','var(--blue)')
+    + mkSum('72%','Rata² Progres','var(--sage)')
+    + mkSum(82,'Rata² Nilai','var(--purple)')
+    + mkSum('94%','Kehadiran','var(--teal-mid)')
+    + mkSum('B+','Akreditasi','var(--orange)')
+    + mkSum('78%','Tuntas MPLS','var(--gold)')
+    + '</div>'
+
+    + '<div class="two-col">'
+    // Distribusi siswa per paket
+    + '<div class="card-box"><div class="card-box-title">👨‍🎓 Distribusi Siswa Per Paket</div>'
+    + [['Paket A (Setara SD)',45,'var(--blue)'],['Paket B (Setara SMP)',15,'var(--purple)'],['Paket C (Setara SMA)',8,'var(--sage)']].map(function(r){
+        return '<div style="margin-bottom:0.6rem;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;"><span>'+r[0]+'</span><strong>'+r[1]+' siswa</strong></div>'
+          +'<div class="vine-track"><div class="vine-fill" style="width:'+Math.round(r[1]/68*100)+'%;background:'+r[2]+'"></div></div></div>';
+      }).join('')+'</div>'
+
+    // KPI cepat
+    + '<div class="card-box"><div class="card-box-title">🎯 Indikator Kinerja Utama</div>'
+    + [['Ketuntasan Belajar (≥80%)','45 / 68 siswa','var(--sage)'],
+       ['MPLS Tuntas 100%','38 / 68 siswa','var(--gold)'],
+       ['Pembayaran Lunas','61 / 68 siswa','var(--blue)'],
+       ['Tutor Hadir Tepat Waktu','97%','var(--teal-mid)'],
+       ['Laporan Terkirim Tepat Waktu','92%','var(--purple)'],
+      ].map(function(r){
+        return '<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span class="metric-val" style="color:'+r[2]+';">'+r[1]+'</span></div>';
+      }).join('')+'</div>'
+    + '</div>'
+
+    + '<div class="section-bar" style="margin-top:1.25rem;">📅 Tren Pendaftaran Siswa (6 Bulan Terakhir)</div>'
+    + '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:0.5rem;text-align:center;">'
+    + [['Mei',48],['Jun',52],['Jul',55],['Agt',60],['Sep',65],['Okt',68]].map(function(d){
+        var h=Math.round(d[1]/68*100);
+        return '<div><div style="font-size:0.65rem;color:var(--text-soft);margin-bottom:0.35rem;">'+d[0]+'</div>'
+          +'<div style="height:70px;background:var(--warm-gray);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;">'
+          +'<div style="width:100%;height:'+h+'%;background:linear-gradient(180deg,var(--teal-light),var(--sage));border-radius:6px;"></div></div>'
+          +'<div style="font-family:Poppins,sans-serif;font-weight:700;font-size:0.72rem;color:var(--teal-mid);margin-top:3px;">'+d[1]+'</div></div>';
+      }).join('')
+    + '</div>';
+  body.innerHTML = html;
+}
+
+// ── 1. DATA TUTOR ──
+function renderTutor(body) {
+  var html = '<div class="summary-grid">'
+    + mkSum(TUTOR.length,'Total Tutor','var(--teal-mid)')
+    + mkSum(TUTOR.filter(function(t){return t.status==='Aktif';}).length,'Aktif','var(--sage)')
+    + mkSum(Math.round(TUTOR.reduce(function(s,t){return s+t.nilai;},0)/TUTOR.length),'Rata² Kinerja','var(--gold)')
+    + mkSum(TUTOR.reduce(function(s,t){return s+t.kelas;},0),'Total Kelas Diampu','var(--blue)')
+    + '</div>'
+    + '<table class="data-table"><thead><tr><th>ID</th><th>Nama Tutor</th><th>Jabatan</th><th>Mata Pelajaran</th><th>Paket</th><th>Kelas</th><th>Kinerja</th><th>Status</th></tr></thead><tbody>'
+    + TUTOR.map(function(t){
+        return '<tr>'
+          +'<td style="font-size:0.72rem;color:var(--text-soft);font-family:monospace;">'+t.id+'</td>'
+          +'<td><div class="td-name"><div class="avatar-sm" style="background:linear-gradient(135deg,var(--gold),#f5b93e);color:var(--teal-dark);">'+initials(t.nama)+'</div><strong>'+t.nama+'</strong></div></td>'
+          +'<td style="font-size:0.78rem;">'+t.jabatan+'</td>'
+          +'<td>'+t.mapel+'</td>'
+          +'<td><span class="badge bb">'+t.paket+'</span></td>'
+          +'<td style="text-align:center;font-weight:700;color:var(--teal-mid);">'+t.kelas+'</td>'
+          +'<td>'+mkBar(t.nilai,'')+'</td>'
+          +'<td><span class="badge '+(t.status==='Aktif'?'bg':'by')+'">'+t.status+'</span></td>'
+          +'</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── 2. DATA SISWA ──
+function renderSiswa(body) {
+  var html = '<div class="summary-grid">'
+    + mkSum(SISWA.length,'Ditampilkan','var(--teal-mid)')
+    + mkSum(SISWA.filter(function(s){return s.progres>=80;}).length,'Progres Baik','var(--sage)')
+    + mkSum(SISWA.filter(function(s){return s.bayar==='Lunas';}).length,'Lunas Bayar','var(--blue)')
+    + mkSum(SISWA.filter(function(s){return s.mpls===100;}).length,'MPLS Tuntas','var(--gold)')
+    + '</div>'
+    + '<div class="filter-bar"><input class="search-input" type="text" placeholder="🔍 Cari nama siswa..."><select class="filter-select"><option>Semua Paket</option><option>Paket A</option><option>Paket B</option><option>Paket C</option></select></div>'
+    + '<table class="data-table"><thead><tr><th>ID</th><th>Nama Siswa</th><th>Paket / Kelas</th><th>Lokasi</th><th>MPLS</th><th>Progres Belajar</th><th>Nilai</th><th>Bayar</th></tr></thead><tbody>'
+    + SISWA.map(function(s){
+        return '<tr>'
+          +'<td style="font-size:0.72rem;color:var(--text-soft);font-family:monospace;">'+s.id+'</td>'
+          +'<td><div class="td-name"><div class="avatar-sm">'+initials(s.nama)+'</div><strong>'+s.nama+'</strong></div></td>'
+          +'<td>'+s.paket+' · '+s.kelas+'</td>'
+          +'<td style="font-size:0.78rem;">'+s.lokasi+'</td>'
+          +'<td>'+mkBar(s.mpls,'var(--gold)')+'</td>'
+          +'<td>'+mkBar(s.progres,'')+'</td>'
+          +'<td style="font-weight:700;color:'+(s.nilai>=80?'var(--sage)':s.nilai>=70?'var(--gold)':'var(--red)')+';">'+s.nilai+'</td>'
+          +'<td><span class="badge '+(s.bayar==='Lunas'?'bg':s.bayar==='Cicil'?'by':'br')+'">'+s.bayar+'</span></td>'
+          +'</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── 3. PROGRAM PENDIDIKAN ──
+function renderProgram(body) {
+  var PROG = [
+    { kode:'PKA', nama:'Paket A', setara:'Setara SD (Kelas 1–6)', siswa:45, tutor:4, mapel:8, durasi:'6 Tahun', kkm:70, lulus:'85%', color:'var(--blue)' },
+    { kode:'PKB', nama:'Paket B', setara:'Setara SMP (Kelas 7–9)', siswa:15, tutor:3, mapel:8, durasi:'3 Tahun', kkm:72, lulus:'90%', color:'var(--purple)' },
+    { kode:'PKC', nama:'Paket C', setara:'Setara SMA (Kelas 10–12)', siswa:8, tutor:3, mapel:9, durasi:'3 Tahun', kkm:75, lulus:'95%', color:'var(--sage)' },
+  ];
+  var html = '<div class="three-col">'
+    + PROG.map(function(p){
+        return '<div style="background:var(--warm-gray);border-radius:12px;overflow:hidden;">'
+          +'<div style="background:'+p.color+';padding:1rem 1.25rem;">'
+          +'<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:1.2rem;color:white;">'+p.nama+'</div>'
+          +'<div style="font-size:0.72rem;color:rgba(255,255,255,0.75);margin-top:2px;">'+p.setara+'</div>'
+          +'</div>'
+          +'<div style="padding:1rem 1.25rem;">'
+          +[['Jumlah Siswa',p.siswa+' orang'],['Jumlah Tutor',p.tutor+' tutor'],
+            ['Mata Pelajaran',p.mapel+' mapel'],['Durasi Program',p.durasi],
+            ['KKM',p.kkm],['Tingkat Kelulusan',p.lulus]
+           ].map(function(r){
+             return '<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span class="metric-val">'+r[1]+'</span></div>';
+           }).join('')
+          +'</div></div>';
+      }).join('')
+    + '</div>'
+
+    + '<div class="section-bar" style="margin-top:1.5rem;">📚 Mata Pelajaran Per Paket</div>'
+    + '<table class="data-table"><thead><tr><th>Mata Pelajaran</th><th>Paket A</th><th>Paket B</th><th>Paket C</th><th>Ebook Tersedia</th><th>Tutor</th></tr></thead><tbody>'
+    + [['Bahasa Indonesia','✓','✓','✓','5 buku','Dian Pratiwi'],
+       ['Matematika','✓','✓','✓','6 buku','Siti Rahma'],
+       ['IPA / IPAS','✓','✓','–','4 buku','Siti Rahma'],
+       ['IPS','–','✓','✓','0 buku','Ahmad Hidayat'],
+       ['PKn / Pancasila','✓','✓','✓','6 buku','Ahmad Hidayat'],
+       ['Agama & Budi Pekerti','✓','✓','✓','6 buku','Maya Sari'],
+       ['Seni Budaya & Prakarya','✓','✓','–','0 buku','Benny Kusuma'],
+       ['PJOK','✓','–','–','4 buku','Lestari Wulan'],
+       ['Ekonomi / Sosiologi','–','–','✓','0 buku','Rizky Nugraha'],
+      ].map(function(r){
+        return '<tr><td><strong>'+r[0]+'</strong></td>'
+          +'<td style="text-align:center;color:'+(r[1]==='✓'?'var(--sage)':'var(--text-soft)')+';">'+r[1]+'</td>'
+          +'<td style="text-align:center;color:'+(r[2]==='✓'?'var(--sage)':'var(--text-soft)')+';">'+r[2]+'</td>'
+          +'<td style="text-align:center;color:'+(r[3]==='✓'?'var(--sage)':'var(--text-soft)')+';">'+r[3]+'</td>'
+          +'<td><span class="badge '+(r[4].includes('0')?'br':'bg')+'">'+r[4]+'</span></td>'
+          +'<td style="font-size:0.78rem;">'+r[5]+'</td></tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── 4. LAPORAN KEUANGAN ──
+function renderKeuangan(body) {
+  var pos = [
+    { item:'Pendaftaran & SPP Siswa', anggaran:68000000, realisasi:62500000, ket:'Pemasukan' },
+    { item:'Bantuan Operasional Pendidikan', anggaran:25000000, realisasi:25000000, ket:'Pemasukan' },
+    { item:'Donasi & Sponsor',        anggaran:10000000, realisasi:8500000,  ket:'Pemasukan' },
+    { item:'Honorarium Tutor',        anggaran:36000000, realisasi:34500000, ket:'Pengeluaran' },
+    { item:'Operasional Kantor',      anggaran:8000000,  realisasi:7200000,  ket:'Pengeluaran' },
+    { item:'Pengembangan Materi',     anggaran:5000000,  realisasi:4100000,  ket:'Pengeluaran' },
+    { item:'Kegiatan Kesiswaan',      anggaran:6000000,  realisasi:5800000,  ket:'Pengeluaran' },
+    { item:'Sarana & Prasarana',      anggaran:12000000, realisasi:10500000, ket:'Pengeluaran' },
+  ];
+  var totalIn   = pos.filter(function(p){return p.ket==='Pemasukan';}).reduce(function(s,p){return s+p.realisasi;},0);
+  var totalOut  = pos.filter(function(p){return p.ket==='Pengeluaran';}).reduce(function(s,p){return s+p.realisasi;},0);
+  var saldo     = totalIn - totalOut;
+
+  var html = '<div class="summary-grid">'
+    + mkSum(rupiah(totalIn),'Total Pemasukan','var(--sage)')
+    + mkSum(rupiah(totalOut),'Total Pengeluaran','var(--red)')
+    + mkSum(rupiah(saldo),'Saldo Bersih','var(--teal-mid)')
+    + mkSum('92%','Realisasi Anggaran','var(--gold)')
+    + '</div>'
+    + '<div class="info-note gold">💡 <span>Saldo bersih semester ini: <strong>'+rupiah(saldo)+'</strong>. Realisasi anggaran berjalan sesuai target.</span></div>'
+    + '<table class="data-table"><thead><tr><th>Pos Anggaran</th><th>Jenis</th><th>Anggaran</th><th>Realisasi</th><th>Sisa</th><th>Penyerapan</th></tr></thead><tbody>'
+    + pos.map(function(p){
+        var sisa  = p.anggaran - p.realisasi;
+        var pct   = Math.round(p.realisasi/p.anggaran*100);
+        var isIn  = p.ket==='Pemasukan';
+        return '<tr>'
+          +'<td><strong>'+p.item+'</strong></td>'
+          +'<td><span class="badge '+(isIn?'bg':'br')+'">'+p.ket+'</span></td>'
+          +'<td>'+rupiah(p.anggaran)+'</td>'
+          +'<td style="font-weight:600;color:'+(isIn?'var(--sage)':'var(--teal-mid)')+';">'+rupiah(p.realisasi)+'</td>'
+          +'<td style="color:'+(sisa>0?'var(--text-soft)':'var(--red)')+';">'+rupiah(Math.abs(sisa))+'</td>'
+          +'<td>'+mkBar(pct,'')+'</td>'
+          +'</tr>';
+      }).join('')
+    + '</tbody></table>'
+    + '<div class="section-bar" style="margin-top:1.25rem;">💳 Status Pembayaran SPP</div>'
+    + '<div class="summary-grid">'
+    + mkSum(61,'Lunas','var(--sage)') + mkSum(4,'Cicil','var(--gold)') + mkSum(3,'Belum Bayar','var(--red)') + mkSum(rupiah(5500000),'Total Tunggakan','var(--red)')
+    + '</div>';
+  body.innerHTML = html;
+}
+
+// ── 5. EVALUASI AKADEMIK ──
+function renderEvaluasi(body) {
+  var html = '<div class="summary-grid">'
+    + mkSum('72%','Rata² Progres Belajar','var(--teal-mid)')
+    + mkSum(82,'Rata² Nilai Ujian','var(--sage)')
+    + mkSum('94%','Tingkat Kehadiran','var(--blue)')
+    + mkSum('78%','Ketuntasan MPLS','var(--gold)')
+    + mkSum(45,'Siswa Tuntas ≥80%','var(--sage)')
+    + mkSum(8,'Perlu Bimbingan','var(--red)')
+    + '</div>'
+
+    + '<div class="two-col">'
+    + '<div class="card-box"><div class="card-box-title">📊 Rata² Progres Per Paket</div>'
+    + [['Paket A',68,'var(--blue)'],['Paket B',75,'var(--purple)'],['Paket C',82,'var(--sage)']].map(function(r){
+        return '<div style="margin-bottom:0.65rem;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;"><span>'+r[0]+'</span><strong style="color:'+r[2]+';">'+r[1]+'%</strong></div>'
+          +'<div class="vine-track"><div class="vine-fill" style="width:'+r[1]+'%;background:'+r[2]+'"></div></div></div>';
+      }).join('')+'</div>'
+
+    + '<div class="card-box"><div class="card-box-title">🎯 Ketuntasan Per Mata Pelajaran</div>'
+    + [['Bahasa Indonesia',85],['Matematika',72],['IPA / IPAS',68],['PKn / Pancasila',80],['Agama',90],['PJOK',82]].map(function(r){
+        return '<div style="margin-bottom:0.55rem;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;"><span>'+r[0]+'</span><strong>'+r[1]+'%</strong></div>'
+          +'<div class="vine-track"><div class="vine-fill" style="width:'+r[1]+'%"></div></div></div>';
+      }).join('')+'</div>'
+    + '</div>'
+
+    + '<div class="section-bar" style="margin-top:1.25rem;">👩‍🏫 Kinerja Tutor</div>'
+    + '<table class="data-table"><thead><tr><th>Tutor</th><th>Mapel</th><th>Siswa Tuntas</th><th>Rata² Nilai Siswa</th><th>Kehadiran</th><th>Evaluasi</th></tr></thead><tbody>'
+    + TUTOR.slice(0,6).map(function(t){
+        var tuntas=Math.round(60+Math.random()*30);
+        var hadir=Math.round(90+Math.random()*10);
+        var ev=hadir>=95&&tuntas>=75?'Sangat Baik':hadir>=90?'Baik':'Cukup';
+        return '<tr>'
+          +'<td><div class="td-name"><div class="avatar-sm" style="background:linear-gradient(135deg,var(--gold),#f5b93e);color:var(--teal-dark);">'+initials(t.nama)+'</div><strong>'+t.nama+'</strong></div></td>'
+          +'<td style="font-size:0.78rem;">'+t.mapel+'</td>'
+          +'<td>'+mkBar(tuntas,'')+'</td>'
+          +'<td style="font-weight:700;color:var(--teal-mid);">'+t.nilai+'</td>'
+          +'<td><span class="badge '+(hadir>=95?'bg':'by')+'">'+hadir+'%</span></td>'
+          +'<td><span class="badge '+(ev==='Sangat Baik'?'bg':ev==='Baik'?'bb':'by')+'">'+ev+'</span></td>'
+          +'</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── 6. AKREDITASI ──
+function renderAkreditasi(body) {
+  var komponen = [
+    { no:1, nama:'Standar Isi / Kurikulum',         skor:82, maks:100, ket:'Baik' },
+    { no:2, nama:'Standar Proses Pembelajaran',      skor:78, maks:100, ket:'Baik' },
+    { no:3, nama:'Standar Kompetensi Lulusan',       skor:85, maks:100, ket:'Sangat Baik' },
+    { no:4, nama:'Standar Pendidik & Tenaga Kependidikan', skor:80, maks:100, ket:'Baik' },
+    { no:5, nama:'Standar Sarana & Prasarana',       skor:72, maks:100, ket:'Cukup' },
+    { no:6, nama:'Standar Pengelolaan',              skor:88, maks:100, ket:'Sangat Baik' },
+    { no:7, nama:'Standar Pembiayaan',               skor:76, maks:100, ket:'Baik' },
+    { no:8, nama:'Standar Penilaian Pendidikan',     skor:84, maks:100, ket:'Baik' },
+  ];
+  var totalSkor = Math.round(komponen.reduce(function(s,k){return s+k.skor;},0)/komponen.length);
+
+  var html = '<div class="two-col">'
+    // Status akreditasi
+    + '<div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:12px;padding:1.75rem;text-align:center;color:white;">'
+    + '<div style="font-size:3.5rem;font-family:Poppins,sans-serif;font-weight:800;color:var(--gold);line-height:1;margin-bottom:0.5rem;">B+</div>'
+    + '<div style="font-size:0.9rem;font-weight:600;margin-bottom:0.25rem;">Status Akreditasi Saat Ini</div>'
+    + '<div style="font-size:0.75rem;color:rgba(255,255,255,0.6);margin-bottom:1.25rem;">Berlaku hingga: 31 Desember 2027</div>'
+    + '<div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;">'
+    + '<div style="font-size:0.72rem;color:rgba(255,255,255,0.6);margin-bottom:0.35rem;">Total Skor Saat Ini</div>'
+    + '<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:2rem;color:var(--gold);">'+totalSkor+'</div>'
+    + '<div style="font-size:0.7rem;color:rgba(255,255,255,0.5);">dari 100 poin · Target A: ≥ 91 poin</div>'
+    + '<div style="height:8px;background:rgba(255,255,255,0.15);border-radius:999px;margin-top:0.75rem;overflow:hidden;">'
+    + '<div style="height:100%;width:'+totalSkor+'%;background:var(--gold);border-radius:999px;"></div></div>'
+    + '</div></div>'
+
+    // Rencana peningkatan
+    + '<div class="card-box"><div class="card-box-title">🎯 Rencana Peningkatan ke Akreditasi A</div>'
+    + [['Perbaiki sarana & prasarana','Prioritas','var(--red)'],
+       ['Tingkatkan kompetensi tutor','Segera','var(--gold)'],
+       ['Perbaiki sistem penilaian','Sedang Berjalan','var(--sage)'],
+       ['Lengkapi dokumen mutu','Segera','var(--gold)'],
+       ['Evaluasi kurikulum 2027','Terencana','var(--blue)'],
+      ].map(function(r){
+        return '<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span class="badge" style="background:transparent;border:1px solid;color:'+r[2]+';border-color:'+r[2]+';">'+r[1]+'</span></div>';
+      }).join('')
+    + '<div style="margin-top:0.85rem;padding:0.75rem;background:var(--gold-light);border-radius:8px;font-size:0.75rem;color:#7a5000;">📅 Jadwal Visitasi Akreditasi Berikutnya: <strong>Maret 2027</strong></div>'
+    + '</div>'
+    + '</div>'
+
+    + '<div class="section-bar" style="margin-top:1.25rem;">📋 Penilaian Per Komponen Standar</div>'
+    + '<table class="data-table"><thead><tr><th>No</th><th>Komponen Standar</th><th>Skor</th><th>Maks</th><th>Capaian</th><th>Keterangan</th></tr></thead><tbody>'
+    + komponen.map(function(k){
+        return '<tr>'
+          +'<td style="text-align:center;font-weight:700;color:var(--text-soft);">'+k.no+'</td>'
+          +'<td><strong>'+k.nama+'</strong></td>'
+          +'<td style="font-family:Poppins,sans-serif;font-weight:700;font-size:1rem;color:var(--teal-mid);">'+k.skor+'</td>'
+          +'<td style="color:var(--text-soft);">'+k.maks+'</td>'
+          +'<td>'+mkBar(k.skor,'')+'</td>'
+          +'<td><span class="badge '+(k.ket==='Sangat Baik'?'bg':k.ket==='Baik'?'bb':'by')+'">'+k.ket+'</span></td>'
+          +'</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── 7. LAPORAN BULANAN ──
+function renderLaporan(body) {
+  var bulan = [
+    { bln:'Oktober 2026',  siswa:68, hadir:'94%', nilai:82, mpls:'78%', keu:'92%', status:'Baru' },
+    { bln:'September 2026',siswa:65, hadir:'93%', nilai:81, mpls:'72%', keu:'88%', status:'Final' },
+    { bln:'Agustus 2026',  siswa:62, hadir:'91%', nilai:80, mpls:'60%', keu:'85%', status:'Final' },
+    { bln:'Juli 2026',     siswa:58, hadir:'89%', nilai:79, mpls:'40%', keu:'78%', status:'Final' },
+    { bln:'Juni 2026',     siswa:52, hadir:'92%', nilai:81, mpls:'20%', keu:'82%', status:'Arsip' },
+    { bln:'Mei 2026',      siswa:48, hadir:'90%', nilai:78, mpls:'0%',  keu:'75%', status:'Arsip' },
+  ];
+
+  var html = '<div class="info-note blue">📋 <span>Laporan bulanan berisi rekap seluruh kegiatan akademik, keuangan, dan kesiswaan. Klik <strong>Download</strong> untuk mengunduh versi PDF.</span></div>'
+    + '<table class="data-table"><thead><tr><th>Periode</th><th>Siswa</th><th>Kehadiran</th><th>Rata² Nilai</th><th>MPLS</th><th>Realisasi Keu.</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
+    + bulan.map(function(b){
+        return '<tr>'
+          +'<td><strong>'+b.bln+'</strong></td>'
+          +'<td style="font-weight:700;color:var(--teal-mid);">'+b.siswa+'</td>'
+          +'<td><span class="badge '+(parseInt(b.hadir)>=93?'bg':'by')+'">'+b.hadir+'</span></td>'
+          +'<td style="font-weight:700;">'+b.nilai+'</td>'
+          +'<td>'+mkBar(parseInt(b.mpls),'var(--gold)')+'</td>'
+          +'<td>'+mkBar(parseInt(b.keu),'')+'</td>'
+          +'<td><span class="badge '+(b.status==='Baru'?'bb':b.status==='Final'?'bg':'bd')+'">'+b.status+'</span></td>'
+          +'<td><button class="action-btn" onclick="alert(\'Download '+b.bln+'\')">⬇ PDF</button><button class="action-btn" onclick="alert(\'Detail '+b.bln+'\')">Detail</button></td>'
+          +'</tr>';
+      }).join('')
+    + '</tbody></table>'
+
+    + '<div class="section-bar" style="margin-top:1.25rem;">📊 Tren Capaian 6 Bulan</div>'
+    + '<div class="two-col">'
+    + '<div class="card-box"><div class="card-box-title">📈 Pertumbuhan Siswa</div>'
+    + '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:0.35rem;text-align:center;">'
+    + bulan.slice().reverse().map(function(b){
+        var h=Math.round(b.siswa/68*100);
+        return '<div><div style="font-size:0.58rem;color:var(--text-soft);margin-bottom:2px;">'+b.bln.split(' ')[0].slice(0,3)+'</div>'
+          +'<div style="height:50px;background:var(--warm-gray);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden;">'
+          +'<div style="width:100%;height:'+h+'%;background:linear-gradient(180deg,var(--teal-light),var(--sage));border-radius:5px;"></div></div>'
+          +'<div style="font-size:0.62rem;font-weight:700;color:var(--teal-mid);margin-top:2px;">'+b.siswa+'</div></div>';
+      }).join('')+'</div></div>'
+    + '<div class="card-box"><div class="card-box-title">💰 Realisasi Keuangan (%)</div>'
+    + '<div style="display:flex;flex-direction:column;gap:0.5rem;">'
+    + bulan.slice().reverse().map(function(b){
+        return '<div><div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:2px;"><span>'+b.bln.split(' ')[0]+'</span><strong>'+b.keu+'</strong></div>'
+          +'<div class="vine-track"><div class="vine-fill" style="width:'+b.keu+'%"></div></div></div>';
+      }).join('')+'</div></div>'
+    + '</div>';
+  body.innerHTML = html;
+}
+
+// ── 8. PROFIL KETUA ──
+function renderProfil(body) {
+  var html = '<div class="two-col">'
+    // Kartu profil utama
+    + '<div style="background:linear-gradient(135deg,#071F1D,var(--teal-dark),var(--teal-mid));border-radius:14px;padding:2rem;text-align:center;color:white;">'
+    + '<div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f5b93e);display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:800;font-size:1.75rem;color:var(--teal-dark);margin:0 auto 1rem;box-shadow:0 4px 20px rgba(232,168,56,0.4);">KW</div>'
+    + '<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:0.2rem;">Dr. Kusuma Wardhana, M.Pd.</div>'
+    + '<div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:1rem;">Kepala PKBM Tanda Genap</div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;text-align:center;">'
+    + [['12 Tahun','Pengalaman'],['68','Siswa Dipimpin'],['8','Tutor Dibina'],['B+','Akreditasi']].map(function(r){
+        return '<div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.65rem;">'
+          +'<div style="font-family:Poppins,sans-serif;font-weight:700;font-size:1rem;color:var(--gold);">'+r[0]+'</div>'
+          +'<div style="font-size:0.62rem;color:rgba(255,255,255,0.6);">'+r[1]+'</div></div>';
+      }).join('')
+    + '</div>'
+    + '<div style="margin-top:1.25rem;padding:0.85rem;background:rgba(255,255,255,0.07);border-radius:10px;font-size:0.75rem;color:rgba(255,255,255,0.7);line-height:1.6;text-align:left;">'
+    + '"Pendidikan kesetaraan adalah hak setiap warga negara. PKBM Tanda Genap hadir untuk memastikan tidak ada yang tertinggal dari kesempatan belajar."'
+    + '</div></div>'
+
+    // Detail profil
+    + '<div style="display:flex;flex-direction:column;gap:1rem;">'
+    + '<div class="card-box"><div class="card-box-title">📋 Biodata Lengkap</div>'
+    + [['Nama Lengkap','Dr. Kusuma Wardhana, M.Pd.'],
+       ['NIK','3277010101720001'],
+       ['Tempat / Tgl Lahir','Jakarta, 1 Januari 1972'],
+       ['Pendidikan Terakhir','S3 Ilmu Pendidikan — UNJ'],
+       ['Jabatan','Kepala PKBM Tanda Genap'],
+       ['Masa Jabatan','2014 – Sekarang (12 Tahun)'],
+       ['NUPTK','1234567890123456'],
+      ].map(function(r){
+        return '<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span class="metric-val" style="font-size:0.78rem;">'+r[1]+'</span></div>';
+      }).join('')+'</div>'
+
+    + '<div class="card-box"><div class="card-box-title">📞 Kontak & Media</div>'
+    + [['WhatsApp','0812-3456-7890'],
+       ['Email','kusuma@pkbmtandagenap.id'],
+       ['Website','www.pkbmtandagenap.id'],
+       ['Instagram','@pkbmtandagenap'],
+       ['Alamat Kantor','Jl. Tanda Genap No. 1, Jakarta Timur'],
+      ].map(function(r){
+        return '<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span class="metric-val" style="font-size:0.78rem;color:var(--teal-mid);">'+r[1]+'</span></div>';
+      }).join('')+'</div>'
+    + '</div>'
+    + '</div>'
+
+    + '<div class="section-bar" style="margin-top:1.25rem;">🎯 Visi & Misi PKBM</div>'
+    + '<div class="three-col">'
+    + '<div class="card-box"><div class="card-box-title" style="color:var(--teal-mid);">🌟 Visi</div>'
+    + '<div style="font-size:0.8rem;color:var(--text-mid);line-height:1.7;">Menjadikan warga belajar yang sejahtera, serasi, seimbang, selaras antara kebutuhan mental dan spiritual sesuai dengan azas Pancasila. Kami percaya setiap orang memiliki potensi yang menunggu untuk berkembang — terlepas dari latar belakang, usia, atau ekonomi.</div>'
+    + '</div>'
+    + '<div class="card-box"><div class="card-box-title" style="color:var(--gold);">🎯 Misi</div>'
+    + '<ul style="list-style:none;font-size:0.78rem;color:var(--text-mid);line-height:1.8;">'
+    + ['Melaksanakan sistem pendidikan, pelatihan, dan pembinaan Warga Belajar dalam satu kesatuan yang utuh dan terencana','Mewujudkan Warga Belajar yang mandiri, sebagai sarana untuk berpartisipasi di dalam pembangunan, khususnya dalam memelihara dan mengembangkan sumber daya Nusantara','Mengembangkan program keterampilan vokasional yang relevan dengan kebutuhan dunia kerja masa kini','Memanfaatkan teknologi dalam proses pembelajaran','Membangun ekosistem belajar yang inklusif, aman, dan menyenangkan untuk semua usia','Bermitra dengan pemerintah dan swasta untuk memperluas jangkauan pendidikan non-formal'].map(function(m){
+        return '<li style="padding-left:1rem;position:relative;">– '+m+'</li>';
+      }).join('')
+    + '</ul></div>'
+    + '<div class="card-box"><div class="card-box-title" style="color:var(--sage);">🏅 Prestasi & Penghargaan</div>'
+    + [['2025','PKBM Terbaik Provinsi DKI'],['2024','Inovasi Pembelajaran Digital'],['2023','Ketua PKBM Berprestasi Nasional'],['2022','Akreditasi B+ BAN-PNF'],['2021','Juara PKBM Inovatif Wilayah']].map(function(r){
+        return '<div class="metric-row"><span class="badge bb">'+r[0]+'</span><span style="font-size:0.75rem;color:var(--text-mid);">'+r[1]+'</span></div>';
+      }).join('')
+    + '</div>'
+    + '</div>';
+  body.innerHTML = html;
+}
+
+// ── GO HOME ──
+function goHome() {
+  localStorage.removeItem('current-user');
+    window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>Dashboard Tenaga Kependidikan — PKBM Tanda Genap</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark:#0D3B38;--teal-mid:#155F59;--teal-light:#1E8077;
+  --sage:#6BAA8E;--sage-light:#C4E0D4;
+  --gold:#E8A838;--gold-light:#FBE9BB;
+  --cream:#FAFAF7;--warm-gray:#F2F0EB;
+  --text-dark:#1A2B29;--text-mid:#3D5552;--text-soft:#7A9490;
+  --white:#FFFFFF;
+  --red:#E05252;--red-light:#FDEAEA;
+  --blue:#4A90D9;--blue-light:#EBF3FD;
+  --purple:#9B59B6;--purple-light:#F3EBF9;
+  --orange:#E8873A;--orange-light:#FEF0E3;
+  --radius:14px;
+  --shadow-sm:0 2px 8px rgba(13,59,56,0.08);
+  --shadow-md:0 6px 24px rgba(13,59,56,0.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;display:flex;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:240px;height:100vh;background:linear-gradient(180deg,var(--teal-dark) 0%,#0a2e2b 100%);display:flex;flex-direction:column;z-index:100;}
+.sidebar-top{padding:1.5rem 1.25rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.sidebar-logo{display:flex;align-items:center;gap:0.65rem;margin-bottom:1.1rem;}
+.sidebar-logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sidebar-logo-text{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.78rem;color:var(--white);line-height:1.25;}
+.sidebar-logo-sub{font-size:0.62rem;color:rgba(255,255,255,0.45);font-weight:400;}
+.sidebar-user{display:flex;align-items:center;gap:0.65rem;}
+.sidebar-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f0c030);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.88rem;color:var(--teal-dark);flex-shrink:0;}
+.sidebar-user-name{font-size:0.8rem;font-weight:600;color:var(--white);line-height:1.2;}
+.sidebar-user-role{font-size:0.65rem;color:rgba(255,255,255,0.45);}
+.sidebar-nav{flex:1;padding:1rem 0.75rem;overflow-y:auto;}
+.nav-section-label{font-family:'Poppins',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0.5rem 0.5rem 0.35rem;margin-top:0.5rem;}
+.nav-item{display:flex;align-items:center;gap:0.65rem;padding:0.6rem 0.75rem;border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:2px;color:rgba(255,255,255,0.6);font-size:0.8rem;}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:var(--white);}
+.nav-item.active{background:var(--gold);color:var(--teal-dark);font-weight:600;}
+.nav-icon{font-size:0.95rem;flex-shrink:0;opacity:0.8;}
+.nav-item.active .nav-icon{opacity:1;}
+.nav-badge{margin-left:auto;background:var(--red);color:white;border-radius:20px;padding:0.1rem 0.45rem;font-size:0.6rem;font-weight:700;}
+.nav-item.active .nav-badge{background:var(--teal-dark);color:var(--gold);}
+.sidebar-bottom{padding:0.75rem;border-top:1px solid rgba(255,255,255,0.08);}
+.logout-btn{display:flex;align-items:center;gap:0.65rem;padding:0.65rem 0.75rem;border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.45);font-size:0.82rem;transition:all 0.15s;width:100%;background:none;border:none;text-align:left;}
+.logout-btn:hover{background:rgba(255,255,255,0.06);color:var(--red);}
+
+/* MAIN */
+.main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--white);border-bottom:1px solid rgba(13,59,56,0.08);padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--text-dark);}
+.topbar-sub{font-size:0.75rem;color:var(--text-soft);margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:0.75rem;}
+.topbar-pill{background:var(--warm-gray);border-radius:20px;padding:0.35rem 0.85rem;font-size:0.75rem;color:var(--text-mid);font-weight:500;}
+.topbar-pill.gold{background:var(--gold-light);color:#9a6c0a;}
+.content{padding:2rem;flex:1;}
+
+/* WELCOME */
+.welcome-banner{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal-mid) 60%,var(--teal-light) 100%);border-radius:var(--radius);padding:1.75rem 2rem;margin-bottom:1.75rem;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
+.welcome-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.welcome-banner::after{content:'';position:absolute;bottom:-30px;left:40%;width:120px;height:120px;border-radius:50%;background:rgba(232,168,56,0.1);}
+.welcome-text{position:relative;z-index:1;}
+.welcome-name{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;color:var(--white);margin-bottom:0.3rem;}
+.welcome-name span{color:var(--gold);}
+.welcome-sub{font-size:0.8rem;color:rgba(255,255,255,0.6);}
+.welcome-stats{position:relative;z-index:1;display:flex;gap:1rem;}
+.welcome-stat{text-align:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:0.75rem 1rem;}
+.welcome-stat-val{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--gold);line-height:1;}
+.welcome-stat-label{font-size:0.65rem;color:rgba(255,255,255,0.55);margin-top:3px;}
+
+/* STAT CARDS */
+.stat-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-bottom:1.75rem;}
+.stat-card{background:var(--white);border-radius:var(--radius);padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm);border:2px solid transparent;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;}
+.stat-card.teal::before{background:var(--teal-mid);}
+.stat-card.gold::before{background:var(--gold);}
+.stat-card.blue::before{background:var(--blue);}
+.stat-card.sage::before{background:var(--sage);}
+.stat-card.red::before{background:var(--red);}
+.stat-card.purple::before{background:var(--purple);}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.stat-card.active{border-color:var(--gold);box-shadow:0 6px 20px rgba(232,168,56,0.2);}
+.stat-card-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:0.65rem;}
+.stat-card.teal .stat-card-icon{background:rgba(21,95,89,0.1);}
+.stat-card.gold .stat-card-icon{background:var(--gold-light);}
+.stat-card.blue .stat-card-icon{background:var(--blue-light);}
+.stat-card.sage .stat-card-icon{background:var(--sage-light);}
+.stat-card.red  .stat-card-icon{background:var(--red-light);}
+.stat-card.purple .stat-card-icon{background:var(--purple-light);}
+.stat-card-label{font-size:0.62rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-soft);margin-bottom:0.25rem;}
+.stat-card-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;line-height:1;margin-bottom:0.2rem;}
+.stat-card.teal .stat-card-val{color:var(--teal-mid);}
+.stat-card.gold .stat-card-val{color:#C8860E;}
+.stat-card.blue .stat-card-val{color:var(--blue);}
+.stat-card.sage .stat-card-val{color:var(--sage);}
+.stat-card.red  .stat-card-val{color:var(--red);}
+.stat-card.purple .stat-card-val{color:var(--purple);}
+.stat-card-sub{font-size:0.65rem;color:var(--text-soft);}
+
+/* PANEL */
+.panel{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden;}
+.panel-header{background:linear-gradient(90deg,var(--teal-dark),var(--teal-mid));padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.panel-header-left{display:flex;align-items:center;gap:0.85rem;}
+.panel-header-icon{font-size:1.4rem;}
+.panel-header-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;color:var(--white);}
+.panel-header-sub{font-size:0.75rem;color:rgba(255,255,255,0.55);margin-top:1px;}
+.panel-action-btn{background:var(--gold);color:var(--teal-dark);border:none;border-radius:8px;padding:0.5rem 1rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.75rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.panel-action-btn:hover{background:#f0c030;}
+.panel-body{padding:1.5rem;}
+
+/* SHARED */
+.section-title-bar{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.82rem;color:var(--text-mid);margin-bottom:0.85rem;display:flex;align-items:center;gap:0.5rem;}
+.section-title-bar::after{content:'';flex:1;height:1px;background:var(--warm-gray);}
+.data-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.data-table th{background:var(--teal-dark);color:white;padding:0.55rem 0.85rem;text-align:left;font-size:0.7rem;letter-spacing:0.05em;white-space:nowrap;}
+.data-table td{padding:0.6rem 0.85rem;border-bottom:1px solid var(--warm-gray);vertical-align:middle;}
+.data-table tr:hover td{background:var(--warm-gray);}
+.data-table tr:last-child td{border-bottom:none;}
+.badge{display:inline-block;padding:0.2rem 0.55rem;border-radius:20px;font-size:0.65rem;font-weight:700;}
+.badge-green{background:#EAF7EF;color:var(--sage);}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-gold{background:var(--gold-light);color:#C8860E;}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+.avatar-sm{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal-mid),var(--sage));display:inline-flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.7rem;color:white;margin-right:0.5rem;vertical-align:middle;flex-shrink:0;}
+.td-name{display:flex;align-items:center;gap:0.5rem;}
+.progress-mini{display:flex;align-items:center;gap:0.5rem;}
+.progress-mini-bar{flex:1;height:5px;background:var(--sage-light);border-radius:999px;overflow:hidden;min-width:60px;}
+.progress-mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal-mid),var(--sage));}
+.progress-mini-pct{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.72rem;color:var(--teal-mid);min-width:32px;text-align:right;}
+.action-btn{background:var(--warm-gray);border:none;border-radius:6px;padding:0.3rem 0.65rem;font-size:0.7rem;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.15s;margin-right:0.25rem;}
+.action-btn:hover{background:var(--teal-mid);color:white;}
+.action-btn.danger:hover{background:var(--red);color:white;}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:1.25rem;}
+.summary-box{background:var(--warm-gray);border-radius:10px;padding:1rem;text-align:center;}
+.summary-box-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.6rem;line-height:1;margin-bottom:0.2rem;}
+.summary-box-label{font-size:0.7rem;color:var(--text-soft);}
+.filter-bar{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;}
+.filter-select{background:var(--white);border:1px solid var(--sage-light);color:var(--text-mid);padding:0.35rem 0.65rem;border-radius:8px;font-size:0.75rem;cursor:pointer;}
+.search-input{background:var(--white);border:1px solid var(--sage-light);color:var(--text-dark);padding:0.35rem 0.75rem;border-radius:8px;font-size:0.75rem;flex:1;min-width:160px;}
+.search-input:focus{outline:none;border-color:var(--teal-light);}
+.info-note{background:var(--gold-light);border:1px solid rgba(232,168,56,0.3);border-radius:8px;padding:0.75rem 1rem;font-size:0.78rem;color:var(--text-mid);margin-bottom:1rem;display:flex;gap:0.5rem;}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.doc-card{background:var(--warm-gray);border-radius:10px;padding:1.25rem;border:2px solid transparent;cursor:pointer;transition:all 0.2s;}
+.doc-card:hover{border-color:var(--teal-light);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.doc-icon{font-size:2rem;margin-bottom:0.75rem;}
+.doc-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;color:var(--text-dark);margin-bottom:0.3rem;}
+.doc-meta{font-size:0.72rem;color:var(--text-soft);margin-bottom:0.75rem;}
+.doc-btn{display:inline-flex;align-items:center;gap:0.35rem;background:var(--teal-mid);color:white;border:none;border-radius:6px;padding:0.35rem 0.75rem;font-size:0.72rem;font-weight:600;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🏢</div>
+      <div>
+        <div class="sidebar-logo-text">PKBM Tanda Genap</div>
+        <div class="sidebar-logo-sub">Tenaga Kependidikan</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">RA</div>
+      <div>
+        <div class="sidebar-user-name">Rini Astuti</div>
+        <div class="sidebar-user-role">Admin · Tata Usaha</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Data Master</div>
+    <div class="nav-item active" onclick="showPanel(0)" id="nav-0"><span class="nav-icon">👨‍🎓</span> Data Siswa<span class="nav-badge" id="nbadge-0">68</span></div>
+    <div class="nav-item" onclick="showPanel(1)" id="nav-1"><span class="nav-icon">👩‍🏫</span> Data Tutor</div>
+    <div class="nav-item" onclick="showPanel(2)" id="nav-2"><span class="nav-icon">🏫</span> Data Kelas</div>
+
+    <div class="nav-section-label">Keuangan & Akademik</div>
+    <div class="nav-item" onclick="showPanel(3)" id="nav-3"><span class="nav-icon">💳</span> Pembayaran<span class="nav-badge" id="nbadge-3">5</span></div>
+    <div class="nav-item" onclick="showPanel(4)" id="nav-4"><span class="nav-icon">📊</span> Laporan Akademik</div>
+
+    <div class="nav-section-label">Dokumentasi</div>
+    <div class="nav-item" onclick="showPanel(5)" id="nav-5"><span class="nav-icon">🗂️</span> Arsip Dokumen</div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="logout-btn" onclick="goHome()"><span>🚪</span> Keluar</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Data Siswa</div>
+      <div class="topbar-sub">Tahun Ajaran 2026–2027 · Semester Ganjil</div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-pill">📅 Senin, 18 Okt 2026</span>
+      <span class="topbar-pill gold">🌿 PKBM Tanda Genap</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- WELCOME -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-name">Halo, <span>Ibu Rini Astuti!</span></div>
+        <div class="welcome-sub">Kelola seluruh data akademik dan administrasi PKBM Tanda Genap dari satu tempat.</div>
+      </div>
+      <div class="welcome-stats">
+        <div class="welcome-stat"><div class="welcome-stat-val">68</div><div class="welcome-stat-label">Total Siswa</div></div>
+        <div class="welcome-stat"><div class="welcome-stat-val">8</div><div class="welcome-stat-label">Total Tutor</div></div>
+        <div class="welcome-stat"><div class="welcome-stat-val">5</div><div class="welcome-stat-label">Tagihan Pending</div></div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stat-cards">
+      <div class="stat-card teal active" id="card-0" onclick="showPanel(0)">
+        <div class="stat-card-icon">👨‍🎓</div>
+        <div class="stat-card-label">Data Siswa</div>
+        <div class="stat-card-val">68</div>
+        <div class="stat-card-sub">3 paket aktif</div>
+      </div>
+      <div class="stat-card gold" id="card-1" onclick="showPanel(1)">
+        <div class="stat-card-icon">👩‍🏫</div>
+        <div class="stat-card-label">Data Tutor</div>
+        <div class="stat-card-val">8</div>
+        <div class="stat-card-sub">6 mapel diampu</div>
+      </div>
+      <div class="stat-card blue" id="card-2" onclick="showPanel(2)">
+        <div class="stat-card-icon">🏫</div>
+        <div class="stat-card-label">Data Kelas</div>
+        <div class="stat-card-val">5</div>
+        <div class="stat-card-sub">Rombel aktif</div>
+      </div>
+      <div class="stat-card red" id="card-3" onclick="showPanel(3)">
+        <div class="stat-card-icon">💳</div>
+        <div class="stat-card-label">Pembayaran</div>
+        <div class="stat-card-val">5</div>
+        <div class="stat-card-sub">Belum lunas</div>
+      </div>
+      <div class="stat-card sage" id="card-4" onclick="showPanel(4)">
+        <div class="stat-card-icon">📊</div>
+        <div class="stat-card-label">Lap. Akademik</div>
+        <div class="stat-card-val">4</div>
+        <div class="stat-card-sub">Laporan tersedia</div>
+      </div>
+      <div class="stat-card purple" id="card-5" onclick="showPanel(5)">
+        <div class="stat-card-icon">🗂️</div>
+        <div class="stat-card-label">Arsip Dokumen</div>
+        <div class="stat-card-val">24</div>
+        <div class="stat-card-sub">File tersimpan</div>
+      </div>
+    </div>
+
+    <!-- PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <div class="panel-header-icon" id="ph-icon">👨‍🎓</div>
+          <div>
+            <div class="panel-header-title" id="ph-title">Data Siswa</div>
+            <div class="panel-header-sub" id="ph-sub">68 peserta didik terdaftar semester ini</div>
+          </div>
+        </div>
+        <button class="panel-action-btn" id="ph-btn" onclick="panelAction()">+ Tambah Data</button>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var PANELS = [
+  { icon:'👨‍🎓', title:'Data Siswa',       sub:'68 peserta didik terdaftar semester ini',  btn:'+ Tambah Siswa',    render:renderSiswa },
+  { icon:'👩‍🏫', title:'Data Tutor',       sub:'8 tutor aktif mengajar semester ini',       btn:'+ Tambah Tutor',    render:renderTutor },
+  { icon:'🏫',  title:'Data Kelas',       sub:'5 rombongan belajar aktif',                btn:'+ Tambah Kelas',    render:renderKelas },
+  { icon:'💳',  title:'Pembayaran',       sub:'Kelola tagihan dan status pembayaran siswa', btn:'+ Catat Bayar',    render:renderPembayaran },
+  { icon:'📊',  title:'Laporan Akademik', sub:'Rekap dan export laporan semester',         btn:'⬇ Export Laporan', render:renderLaporan },
+  { icon:'🗂️', title:'Arsip Dokumen',    sub:'24 dokumen tersimpan di sistem',             btn:'+ Upload Dokumen', render:renderArsip },
+];
+
+var SISWA = [
+  { id:'2026001', nama:'Ahmad Fauzi',     paket:'Paket A', kelas:'Kelas 6', lokasi:'Ciracas',      status:'Aktif',   bayar:'Lunas',  mpls:100 },
+  { id:'2026002', nama:'Budi Santoso',    paket:'Paket A', kelas:'Kelas 5', lokasi:'Cimanggis',    status:'Aktif',   bayar:'Lunas',  mpls:80  },
+  { id:'2026003', nama:'Citra Dewi',      paket:'Paket B', kelas:'Kelas 8', lokasi:'Serpong',      status:'Aktif',   bayar:'Lunas',  mpls:100 },
+  { id:'2026004', nama:'Diana Putri',     paket:'Paket A', kelas:'Kelas 6', lokasi:'Ciracas',      status:'Aktif',   bayar:'Belum',  mpls:40  },
+  { id:'2026005', nama:'Eko Prasetyo',    paket:'Paket C', kelas:'IPS',     lokasi:'Serpong',      status:'Aktif',   bayar:'Lunas',  mpls:100 },
+  { id:'2026006', nama:'Fitri Handayani', paket:'Paket B', kelas:'Kelas 7', lokasi:'Pondok Ungu',  status:'Aktif',   bayar:'Belum',  mpls:20  },
+  { id:'2026007', nama:'Guntur Wibowo',   paket:'Paket A', kelas:'Kelas 4', lokasi:'Cimanggis',    status:'Aktif',   bayar:'Lunas',  mpls:60  },
+  { id:'2026008', nama:'Hani Susanti',    paket:'Paket C', kelas:'IPA',     lokasi:'Pondok Ungu',  status:'Aktif',   bayar:'Lunas',  mpls:100 },
+  { id:'2026009', nama:'Irfan Malik',     paket:'Paket A', kelas:'Kelas 3', lokasi:'Cileungsi',    status:'Cuti',    bayar:'Belum',  mpls:20  },
+  { id:'2026010', nama:'Jeni Rahayu',     paket:'Paket B', kelas:'Kelas 9', lokasi:'Ciracas',      status:'Aktif',   bayar:'Lunas',  mpls:100 },
+];
+
+var TUTOR = [
+  { id:'T001', nama:'Ahmad Hidayat',   jabatan:'Koordinator Akademik', mapel:'PKn & IPS',           paket:'Paket B & C', kelas:3, status:'Aktif' },
+  { id:'T002', nama:'Siti Rahma',      jabatan:'Tutor Senior',         mapel:'Matematika & IPA',    paket:'Paket A & B', kelas:2, status:'Aktif' },
+  { id:'T003', nama:'Dian Pratiwi',    jabatan:'Tutor',                mapel:'Bahasa Indonesia',    paket:'Semua',       kelas:4, status:'Aktif' },
+  { id:'T004', nama:'Rizky Nugraha',   jabatan:'Tutor',                mapel:'IPS & PKn',           paket:'Paket C',     kelas:2, status:'Aktif' },
+  { id:'T005', nama:'Maya Sari',       jabatan:'Tutor',                mapel:'Agama Islam',         paket:'Semua',       kelas:3, status:'Aktif' },
+  { id:'T006', nama:'Benny Kusuma',    jabatan:'Tutor',                mapel:'Seni Budaya',         paket:'Paket A & B', kelas:2, status:'Aktif' },
+  { id:'T007', nama:'Lestari Wulan',   jabatan:'Tutor',                mapel:'PJOK',                paket:'Paket A',     kelas:1, status:'Aktif' },
+  { id:'T008', nama:'Hendra Putra',    jabatan:'Tutor Bantu',          mapel:'Matematika',          paket:'Paket A',     kelas:1, status:'Cuti'  },
+];
+
+var KELAS = [
+  { kode:'A-CRC', nama:'Rombel A-1', paket:'Paket A', hari:'Senin & Rabu',    jam:'09.00–11.30', lokasi:'Ciracas, Jaktim',     tutor:'Siti Rahma',    siswa:25, mode:'Offline' },
+  { kode:'A-CMG', nama:'Rombel A-2', paket:'Paket A', hari:'Selasa & Kamis',  jam:'09.00–11.30', lokasi:'Cimanggis, Depok',    tutor:'Dian Pratiwi',  siswa:20, mode:'Offline' },
+  { kode:'B-CMG', nama:'Rombel B-1', paket:'Paket B', hari:'Selasa & Kamis',  jam:'13.00–15.30', lokasi:'Cimanggis, Depok',    tutor:'Ahmad Hidayat', siswa:28, mode:'Offline' },
+  { kode:'C-SRP', nama:'Rombel C-1', paket:'Paket C', hari:'Jumat & Sabtu',   jam:'08.00–11.00', lokasi:'Serpong, Tangsel',    tutor:'Rizky Nugraha', siswa:22, mode:'Offline' },
+  { kode:'ONL',   nama:'Online Mandiri', paket:'Semua', hari:'Fleksibel',    jam:'Async',        lokasi:'Dari Rumah',          tutor:'Semua Tutor',   siswa:42, mode:'Online'  },
+];
+
+var PEMBAYARAN = [
+  { id:'2026001', nama:'Ahmad Fauzi',     paket:'Paket A', tagihan:750000,  dibayar:750000,  sisa:0,      status:'Lunas',  tgl:'05 Okt 2026' },
+  { id:'2026002', nama:'Budi Santoso',    paket:'Paket A', tagihan:750000,  dibayar:500000,  sisa:250000, status:'Cicil',  tgl:'10 Okt 2026' },
+  { id:'2026003', nama:'Citra Dewi',      paket:'Paket B', tagihan:900000,  dibayar:900000,  sisa:0,      status:'Lunas',  tgl:'03 Okt 2026' },
+  { id:'2026004', nama:'Diana Putri',     paket:'Paket A', tagihan:750000,  dibayar:0,       sisa:750000, status:'Belum',  tgl:'—' },
+  { id:'2026005', nama:'Eko Prasetyo',    paket:'Paket C', tagihan:1000000, dibayar:1000000, sisa:0,      status:'Lunas',  tgl:'01 Okt 2026' },
+  { id:'2026006', nama:'Fitri Handayani', paket:'Paket B', tagihan:900000,  dibayar:0,       sisa:900000, status:'Belum',  tgl:'—' },
+  { id:'2026007', nama:'Guntur Wibowo',   paket:'Paket A', tagihan:750000,  dibayar:750000,  sisa:0,      status:'Lunas',  tgl:'07 Okt 2026' },
+  { id:'2026009', nama:'Irfan Malik',     paket:'Paket A', tagihan:750000,  dibayar:0,       sisa:750000, status:'Belum',  tgl:'—' },
+];
+
+function rupiah(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+function initials(nama) { return nama.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase(); }
+
+function showPanel(i) {
+  for (var j = 0; j < 6; j++) {
+    var c = document.getElementById('card-' + j);
+    var n = document.getElementById('nav-' + j);
+    if (c) c.classList.toggle('active', j === i);
+    if (n) n.classList.toggle('active', j === i);
+  }
+  var p = PANELS[i];
+  document.getElementById('ph-icon').textContent  = p.icon;
+  document.getElementById('ph-title').textContent = p.title;
+  document.getElementById('ph-sub').textContent   = p.sub;
+  document.getElementById('ph-btn').textContent   = p.btn;
+  document.getElementById('topbar-title').textContent = p.title;
+  document.getElementById('panel-body').innerHTML = '';
+  p.render(document.getElementById('panel-body'));
+}
+
+function panelAction() { alert('Fitur ini segera hadir — form input data akan tersedia.'); }
+window.onload = function() {
+    var user = JSON.parse(localStorage.getItem('current-user') || 'null');
+    if (!user) {
+        window.location.href = 'login-tutor.html'; // change filename per dashboard
+        return;
+    }
+    showPanel(0);
+};
+
+// ── DATA SISWA ──
+function renderSiswa(body) {
+  var lunas  = SISWA.filter(function(s){return s.bayar==='Lunas';}).length;
+  var aktif  = SISWA.filter(function(s){return s.status==='Aktif';}).length;
+  var paketA = SISWA.filter(function(s){return s.paket==='Paket A';}).length;
+  var paketB = SISWA.filter(function(s){return s.paket==='Paket B';}).length;
+  var paketC = SISWA.filter(function(s){return s.paket==='Paket C';}).length;
+
+  var html = '<div class="summary-grid">'
+    + mkBox(SISWA.length,'Total Siswa','var(--teal-mid)')
+    + mkBox(aktif,'Status Aktif','var(--sage)')
+    + mkBox(paketA,'Paket A','var(--blue)')
+    + mkBox(paketB,'Paket B','var(--purple)')
+    + mkBox(paketC,'Paket C','var(--orange)')
+    + mkBox(lunas,'Lunas Bayar','var(--sage)')
+    + '</div>'
+    + '<div class="filter-bar">'
+    + '<input class="search-input" type="text" placeholder="🔍 Cari nama siswa..." oninput="filterSiswa(this.value)">'
+    + '<select class="filter-select" onchange="filterSiswaByPaket(this.value)"><option value="">Semua Paket</option><option>Paket A</option><option>Paket B</option><option>Paket C</option></select>'
+    + '<select class="filter-select"><option>Semua Status</option><option>Aktif</option><option>Cuti</option></select>'
+    + '</div>'
+    + '<table class="data-table" id="tbl-siswa"><thead><tr><th>ID</th><th>Nama Siswa</th><th>Paket / Kelas</th><th>Lokasi</th><th>MPLS</th><th>Pembayaran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
+    + SISWA.map(function(s) {
+        return '<tr>'
+          + '<td style="font-family:monospace;font-size:0.75rem;color:var(--text-soft);">' + s.id + '</td>'
+          + '<td><div class="td-name"><div class="avatar-sm">' + initials(s.nama) + '</div><strong>' + s.nama + '</strong></div></td>'
+          + '<td>' + s.paket + ' · ' + s.kelas + '</td>'
+          + '<td>' + s.lokasi + '</td>'
+          + '<td><div class="progress-mini"><div class="progress-mini-bar"><div class="progress-mini-fill" style="width:' + s.mpls + '%"></div></div><div class="progress-mini-pct">' + s.mpls + '%</div></div></td>'
+          + '<td><span class="badge ' + (s.bayar==='Lunas'?'badge-green':'badge-red') + '">' + s.bayar + '</span></td>'
+          + '<td><span class="badge ' + (s.status==='Aktif'?'badge-green':'badge-gold') + '">' + s.status + '</span></td>'
+          + '<td><button class="action-btn" onclick="alert(\'Detail ' + s.nama + '\')">Detail</button><button class="action-btn" onclick="alert(\'Edit ' + s.nama + '\')">Edit</button></td>'
+          + '</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+function filterSiswa(q) {
+  var rows = document.querySelectorAll('#tbl-siswa tbody tr');
+  rows.forEach(function(r) {
+    r.style.display = r.textContent.toLowerCase().indexOf(q.toLowerCase()) !== -1 ? '' : 'none';
+  });
+}
+function filterSiswaByPaket(p) {
+  var rows = document.querySelectorAll('#tbl-siswa tbody tr');
+  rows.forEach(function(r) {
+    r.style.display = (!p || r.textContent.indexOf(p) !== -1) ? '' : 'none';
+  });
+}
+
+// ── DATA TUTOR ──
+function renderTutor(body) {
+  var html = '<div class="summary-grid">'
+    + mkBox(TUTOR.length,'Total Tutor','var(--teal-mid)')
+    + mkBox(TUTOR.filter(function(t){return t.status==='Aktif';}).length,'Aktif','var(--sage)')
+    + mkBox(TUTOR.reduce(function(s,t){return s+t.kelas;},0),'Total Kelas Diampu','var(--blue)')
+    + mkBox(6,'Mata Pelajaran','var(--purple)')
+    + '</div>'
+    + '<table class="data-table"><thead><tr><th>ID</th><th>Nama Tutor</th><th>Jabatan</th><th>Mata Pelajaran</th><th>Paket</th><th>Jml Kelas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
+    + TUTOR.map(function(t) {
+        return '<tr>'
+          + '<td style="font-family:monospace;font-size:0.75rem;color:var(--text-soft);">' + t.id + '</td>'
+          + '<td><div class="td-name"><div class="avatar-sm" style="background:linear-gradient(135deg,var(--gold),#f0c030);color:var(--teal-dark);">' + initials(t.nama) + '</div><strong>' + t.nama + '</strong></div></td>'
+          + '<td>' + t.jabatan + '</td>'
+          + '<td>' + t.mapel + '</td>'
+          + '<td><span class="badge badge-blue">' + t.paket + '</span></td>'
+          + '<td style="text-align:center;font-weight:700;color:var(--teal-mid);">' + t.kelas + '</td>'
+          + '<td><span class="badge ' + (t.status==='Aktif'?'badge-green':'badge-gold') + '">' + t.status + '</span></td>'
+          + '<td><button class="action-btn" onclick="alert(\'Jadwal ' + t.nama + '\')">Jadwal</button><button class="action-btn" onclick="alert(\'Edit\')">Edit</button></td>'
+          + '</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── DATA KELAS ──
+function renderKelas(body) {
+  var html = '<div class="summary-grid">'
+    + mkBox(KELAS.length,'Total Rombel','var(--teal-mid)')
+    + mkBox(KELAS.filter(function(k){return k.mode==='Offline';}).length,'Kelas Offline','var(--blue)')
+    + mkBox(KELAS.filter(function(k){return k.mode==='Online';}).length,'Kelas Online','var(--sage)')
+    + mkBox(KELAS.reduce(function(s,k){return s+k.siswa;},0),'Total Siswa','var(--gold)')
+    + '</div>'
+    + '<table class="data-table"><thead><tr><th>Kode</th><th>Nama Rombel</th><th>Paket</th><th>Hari / Jam</th><th>Lokasi</th><th>Tutor</th><th>Siswa</th><th>Mode</th><th>Aksi</th></tr></thead><tbody>'
+    + KELAS.map(function(k) {
+        return '<tr>'
+          + '<td style="font-family:monospace;font-size:0.75rem;color:var(--text-soft);">' + k.kode + '</td>'
+          + '<td><strong>' + k.nama + '</strong></td>'
+          + '<td><span class="badge badge-blue">' + k.paket + '</span></td>'
+          + '<td><div style="font-size:0.78rem;">' + k.hari + '</div><div style="font-size:0.7rem;color:var(--text-soft);">' + k.jam + '</div></td>'
+          + '<td>' + k.lokasi + '</td>'
+          + '<td>' + k.tutor + '</td>'
+          + '<td style="text-align:center;font-weight:700;color:var(--teal-mid);">' + k.siswa + '</td>'
+          + '<td><span class="badge ' + (k.mode==='Online'?'badge-green':'badge-blue') + '">' + k.mode + '</span></td>'
+          + '<td><button class="action-btn" onclick="alert(\'Detail kelas\')">Detail</button></td>'
+          + '</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── PEMBAYARAN ──
+function renderPembayaran(body) {
+  var totalTagihan = PEMBAYARAN.reduce(function(s,p){return s+p.tagihan;},0);
+  var totalMasuk   = PEMBAYARAN.reduce(function(s,p){return s+p.dibayar;},0);
+  var totalSisa    = PEMBAYARAN.reduce(function(s,p){return s+p.sisa;},0);
+  var belum = PEMBAYARAN.filter(function(p){return p.status==='Belum';}).length;
+
+  var html = '<div class="summary-grid">'
+    + mkBox(rupiah(totalTagihan),'Total Tagihan','var(--teal-mid)')
+    + mkBox(rupiah(totalMasuk),'Total Masuk','var(--sage)')
+    + mkBox(rupiah(totalSisa),'Total Tunggakan','var(--red)')
+    + mkBox(belum,'Belum Bayar','var(--red)')
+    + mkBox(PEMBAYARAN.filter(function(p){return p.status==='Lunas';}).length,'Lunas','var(--sage)')
+    + '</div>'
+    + '<div class="info-note">💡 <span>Siswa dengan status <strong>Belum</strong> perlu segera dihubungi. Klik <strong>Ingatkan</strong> untuk kirim notifikasi WhatsApp.</span></div>'
+    + '<table class="data-table"><thead><tr><th>ID</th><th>Nama Siswa</th><th>Paket</th><th>Tagihan</th><th>Dibayar</th><th>Sisa</th><th>Tgl Bayar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
+    + PEMBAYARAN.map(function(p) {
+        return '<tr>'
+          + '<td style="font-family:monospace;font-size:0.75rem;color:var(--text-soft);">' + p.id + '</td>'
+          + '<td><strong>' + p.nama + '</strong></td>'
+          + '<td>' + p.paket + '</td>'
+          + '<td>' + rupiah(p.tagihan) + '</td>'
+          + '<td style="color:var(--sage);font-weight:600;">' + rupiah(p.dibayar) + '</td>'
+          + '<td style="color:' + (p.sisa>0?'var(--red)':'var(--sage)') + ';font-weight:600;">' + rupiah(p.sisa) + '</td>'
+          + '<td style="font-size:0.75rem;">' + p.tgl + '</td>'
+          + '<td><span class="badge ' + (p.status==='Lunas'?'badge-green':p.status==='Cicil'?'badge-gold':'badge-red') + '">' + p.status + '</span></td>'
+          + '<td>'
+          + (p.status!=='Lunas'?'<button class="action-btn" onclick="alert(\'Catat pembayaran ' + p.nama + '\')">Catat</button>':'')
+          + (p.status==='Belum'?'<button class="action-btn" onclick="alert(\'Reminder terkirim ke ' + p.nama + '\')">Ingatkan</button>':'')
+          + '</td>'
+          + '</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+// ── LAPORAN AKADEMIK ──
+function renderLaporan(body) {
+  var html = '<div class="summary-grid">'
+    + mkBox('72%','Rata-rata Progres Belajar','var(--teal-mid)')
+    + mkBox('82','Rata-rata Nilai Ujian','var(--sage)')
+    + mkBox('94%','Tingkat Kehadiran','var(--blue)')
+    + mkBox('78%','Ketuntasan MPLS','var(--gold)')
+    + '</div>'
+
+    + '<div class="section-title-bar">📊 Rekap Per Paket</div>'
+    + '<table class="data-table"><thead><tr><th>Paket</th><th>Jml Siswa</th><th>Rata² Progres</th><th>Rata² Nilai</th><th>Kehadiran</th><th>MPLS Tuntas</th><th>Laporan</th></tr></thead><tbody>'
+    + [
+        { paket:'Paket A (Setara SD)', siswa:45, progres:68, nilai:80, hadir:93, mpls:72 },
+        { paket:'Paket B (Setara SMP)', siswa:15, progres:75, nilai:83, hadir:96, mpls:85 },
+        { paket:'Paket C (Setara SMA)', siswa:8,  progres:82, nilai:87, hadir:95, mpls:90 },
+      ].map(function(r) {
+        return '<tr>'
+          + '<td><strong>' + r.paket + '</strong></td>'
+          + '<td style="text-align:center;">' + r.siswa + '</td>'
+          + '<td><div class="progress-mini"><div class="progress-mini-bar"><div class="progress-mini-fill" style="width:' + r.progres + '%"></div></div><div class="progress-mini-pct">' + r.progres + '%</div></div></td>'
+          + '<td style="font-weight:700;color:var(--teal-mid);">' + r.nilai + '</td>'
+          + '<td><span class="badge badge-green">' + r.hadir + '%</span></td>'
+          + '<td><div class="progress-mini"><div class="progress-mini-bar"><div class="progress-mini-fill" style="width:' + r.mpls + '%;background:var(--gold)"></div></div><div class="progress-mini-pct" style="color:var(--gold);">' + r.mpls + '%</div></div></td>'
+          + '<td><button class="action-btn" onclick="alert(\'Export laporan ' + r.paket + '\')">⬇ Export</button></td>'
+          + '</tr>';
+      }).join('')
+    + '</tbody></table>'
+
+    + '<div class="section-title-bar" style="margin-top:1.5rem;">📋 Laporan Tersedia</div>'
+    + '<div class="doc-grid">'
+    + [
+        { icon:'📊', title:'Rekap Nilai Semester Ganjil', meta:'Update: 18 Okt 2026 · Excel', btn:'⬇ Download' },
+        { icon:'📈', title:'Laporan Progres Belajar',     meta:'Update: 17 Okt 2026 · PDF',   btn:'⬇ Download' },
+        { icon:'📋', title:'Daftar Hadir Seluruh Kelas',  meta:'Update: 18 Okt 2026 · Excel', btn:'⬇ Download' },
+        { icon:'🚩', title:'Rekap Ketuntasan MPLS',       meta:'Update: 15 Okt 2026 · PDF',   btn:'⬇ Download' },
+      ].map(function(d) {
+        return '<div class="doc-card">'
+          + '<div class="doc-icon">' + d.icon + '</div>'
+          + '<div class="doc-title">' + d.title + '</div>'
+          + '<div class="doc-meta">' + d.meta + '</div>'
+          + '<button class="doc-btn" onclick="alert(\'Download ' + d.title + '\')">' + d.btn + '</button>'
+          + '</div>';
+      }).join('')
+    + '</div>';
+  body.innerHTML = html;
+}
+
+// ── ARSIP DOKUMEN ──
+function renderArsip(body) {
+  var DOCS = [
+    { icon:'📄', title:'SK Peserta Didik Baru 2026',        kat:'SK / Surat',    tgl:'01 Jul 2026', ukuran:'245 KB',  tipe:'PDF' },
+    { icon:'📄', title:'SK Pengangkatan Tutor',              kat:'SK / Surat',    tgl:'01 Jul 2026', ukuran:'180 KB',  tipe:'PDF' },
+    { icon:'📊', title:'Kurikulum Paket A 2026–2027',        kat:'Kurikulum',     tgl:'15 Jul 2026', ukuran:'1.2 MB',  tipe:'PDF' },
+    { icon:'📊', title:'Kurikulum Paket B 2026–2027',        kat:'Kurikulum',     tgl:'15 Jul 2026', ukuran:'1.4 MB',  tipe:'PDF' },
+    { icon:'📊', title:'Kurikulum Paket C 2026–2027',        kat:'Kurikulum',     tgl:'15 Jul 2026', ukuran:'1.5 MB',  tipe:'PDF' },
+    { icon:'📋', title:'Formulir Pendaftaran Siswa Baru',    kat:'Formulir',      tgl:'01 Jul 2026', ukuran:'320 KB',  tipe:'DOCX' },
+    { icon:'📋', title:'Formulir Lapor Diri MPLS',           kat:'Formulir',      tgl:'10 Jul 2026', ukuran:'180 KB',  tipe:'Link' },
+    { icon:'📋', title:'Analisis Konteks Belajar',           kat:'Formulir',      tgl:'10 Jul 2026', ukuran:'165 KB',  tipe:'Link' },
+    { icon:'💰', title:'Kwitansi Pembayaran Template',       kat:'Keuangan',      tgl:'01 Jul 2026', ukuran:'95 KB',   tipe:'DOCX' },
+    { icon:'💰', title:'Rekap Keuangan Semester Ganjil',     kat:'Keuangan',      tgl:'18 Okt 2026', ukuran:'520 KB',  tipe:'XLSX' },
+    { icon:'🏆', title:'Sertifikat Kelulusan Template',      kat:'Sertifikat',    tgl:'01 Jul 2026', ukuran:'2.1 MB',  tipe:'DOCX' },
+    { icon:'📰', title:'Kalender Akademik 2026–2027',        kat:'Jadwal',        tgl:'01 Jul 2026', ukuran:'850 KB',  tipe:'PDF'  },
+  ];
+
+  var kats = ['Semua','SK / Surat','Kurikulum','Formulir','Keuangan','Sertifikat','Jadwal'];
+
+  var html = '<div class="summary-grid">'
+    + mkBox(DOCS.length,'Total Dokumen','var(--teal-mid)')
+    + mkBox(DOCS.filter(function(d){return d.tipe==='PDF';}).length,'PDF','var(--red)')
+    + mkBox(DOCS.filter(function(d){return d.tipe==='DOCX';}).length,'Word','var(--blue)')
+    + mkBox(DOCS.filter(function(d){return d.tipe==='XLSX';}).length,'Excel','var(--sage)')
+    + mkBox(DOCS.filter(function(d){return d.tipe==='Link';}).length,'Link','var(--purple)')
+    + '</div>'
+    + '<div class="filter-bar">'
+    + '<input class="search-input" type="text" placeholder="🔍 Cari dokumen..." oninput="filterDocs(this.value)">'
+    + '<select class="filter-select" onchange="filterDocsByKat(this.value)">'
+    + kats.map(function(k){return '<option value="' + (k==='Semua'?'':k) + '">' + k + '</option>';}).join('')
+    + '</select>'
+    + '</div>'
+    + '<table class="data-table" id="tbl-docs"><thead><tr><th>Dokumen</th><th>Kategori</th><th>Tipe</th><th>Ukuran</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>'
+    + DOCS.map(function(d) {
+        var tipeBadge = d.tipe==='PDF'?'badge-red':d.tipe==='DOCX'?'badge-blue':d.tipe==='XLSX'?'badge-green':'badge-purple';
+        return '<tr>'
+          + '<td><div style="display:flex;align-items:center;gap:0.5rem;"><span style="font-size:1.2rem;">' + d.icon + '</span><strong>' + d.title + '</strong></div></td>'
+          + '<td>' + d.kat + '</td>'
+          + '<td><span class="badge ' + tipeBadge + '">' + d.tipe + '</span></td>'
+          + '<td style="font-size:0.75rem;color:var(--text-soft);">' + d.ukuran + '</td>'
+          + '<td style="font-size:0.75rem;">' + d.tgl + '</td>'
+          + '<td><button class="action-btn" onclick="alert(\'Buka ' + d.title + '\')">Buka</button><button class="action-btn" onclick="alert(\'Download ' + d.title + '\')">⬇</button></td>'
+          + '</tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+function filterDocs(q) {
+  document.querySelectorAll('#tbl-docs tbody tr').forEach(function(r){
+    r.style.display = r.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1?'':'none';
+  });
+}
+function filterDocsByKat(k) {
+  document.querySelectorAll('#tbl-docs tbody tr').forEach(function(r){
+    r.style.display = (!k||r.textContent.indexOf(k)!==-1)?'':'none';
+  });
+}
+
+// HELPER
+function mkBox(val,label,color) {
+  return '<div class="summary-box"><div class="summary-box-val" style="color:'+color+';">'+val+'</div><div class="summary-box-label">'+label+'</div></div>';
+}
+
+// ── GO HOME ──
+function goHome() {
+  localStorage.removeItem('current-user');
+    window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

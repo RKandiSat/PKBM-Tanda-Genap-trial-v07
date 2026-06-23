@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>Dashboard Murid — PKBM Tanda Genap</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark:  #0D3B38;
+  --teal-mid:   #155F59;
+  --teal-light: #1E8077;
+  --sage:       #6BAA8E;
+  --sage-light: #C4E0D4;
+  --gold:       #E8A838;
+  --gold-light: #FBE9BB;
+  --cream:      #FAFAF7;
+  --warm-gray:  #F2F0EB;
+  --text-dark:  #1A2B29;
+  --text-mid:   #3D5552;
+  --text-soft:  #7A9490;
+  --white:      #FFFFFF;
+  --red:        #E05252;
+  --red-light:  #FDEAEA;
+  --blue:       #4A90D9;
+  --blue-light: #EBF3FD;
+  --radius:     14px;
+  --shadow-sm:  0 2px 8px rgba(13,59,56,0.08);
+  --shadow-md:  0 6px 24px rgba(13,59,56,0.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, var(--teal-dark) 0%, #0a2e2b 100%);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+.sidebar-top {
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+.sidebar-logo-icon {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.sidebar-logo-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--white);
+  line-height: 1.25;
+}
+.sidebar-logo-sub {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+}
+.sidebar-student {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.sidebar-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-light), var(--sage));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: white;
+  flex-shrink: 0;
+}
+.sidebar-student-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+.sidebar-student-role {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.45);
+}
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0.75rem;
+  overflow-y: auto;
+}
+.nav-section-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  padding: 0.5rem 0.5rem 0.35rem;
+  margin-top: 0.5rem;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.82rem;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+}
+.nav-item.active {
+  background: var(--gold);
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-icon { font-size: 1rem; flex-shrink: 0; opacity: 0.7; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: white;
+  border-radius: 20px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+.nav-item.active .nav-badge { background: var(--teal-dark); color: var(--gold); }
+.sidebar-bottom {
+  padding: 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.82rem;
+  transition: all 0.15s;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+}
+.logout-btn:hover { background: rgba(255,255,255,0.06); color: var(--red); }
+
+/* ── MAIN ── */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid rgba(13,59,56,0.08);
+  padding: 0.9rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-left { display: flex; flex-direction: column; }
+.topbar-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+.topbar-sub { font-size: 0.75rem; color: var(--text-soft); margin-top: 1px; }
+.topbar-right { display: flex; align-items: center; gap: 0.75rem; }
+.topbar-pill {
+  background: var(--warm-gray);
+  border-radius: 20px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--text-mid);
+  font-weight: 500;
+}
+.topbar-pill.gold { background: var(--gold-light); color: #9a6c0a; }
+
+/* ── CONTENT ── */
+.content { padding: 2rem; flex: 1; }
+
+/* ── WELCOME BANNER ── */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 60%, var(--teal-light) 100%);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.welcome-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: 40%;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(232,168,56,0.1);
+}
+.welcome-text { position: relative; z-index: 1; }
+.welcome-greeting {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.3rem;
+}
+.welcome-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 0.35rem;
+}
+.welcome-name span { color: var(--gold); }
+.welcome-sub { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+.welcome-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 1.25rem;
+}
+.welcome-stat {
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 0.75rem 1.1rem;
+}
+.welcome-stat-val {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.welcome-stat-label {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 3px;
+}
+
+/* ── 5 STAT CARDS ── */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.stat-card.teal::before  { background: var(--teal-mid); }
+.stat-card.red::before   { background: var(--red); }
+.stat-card.gold::before  { background: var(--gold); }
+.stat-card.blue::before  { background: var(--blue); }
+.stat-card.sage::before  { background: var(--sage); }
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.stat-card.active { border-color: var(--gold); box-shadow: 0 6px 20px rgba(232,168,56,0.2); }
+.stat-card-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 0.85rem;
+}
+.stat-card.teal .stat-card-icon { background: rgba(21,95,89,0.1); }
+.stat-card.red  .stat-card-icon { background: var(--red-light); }
+.stat-card.gold .stat-card-icon { background: var(--gold-light); }
+.stat-card.blue .stat-card-icon { background: var(--blue-light); }
+.stat-card.sage .stat-card-icon { background: var(--sage-light); }
+.stat-card-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-soft);
+  margin-bottom: 0.3rem;
+}
+.stat-card-val {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.stat-card.teal .stat-card-val { color: var(--teal-mid); }
+.stat-card.red  .stat-card-val { color: var(--red); }
+.stat-card.gold .stat-card-val { color: #C8860E; }
+.stat-card.blue .stat-card-val { color: var(--blue); }
+.stat-card.sage .stat-card-val { color: var(--sage); }
+.stat-card-sub { font-size: 0.7rem; color: var(--text-soft); }
+
+/* ── PANEL ── */
+.panel {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.panel-header {
+  background: linear-gradient(90deg, var(--teal-dark), var(--teal-mid));
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.panel-header-icon { font-size: 1.4rem; }
+.panel-header-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+.panel-header-sub { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 1px; }
+.panel-body { padding: 1.5rem; }
+
+/* MODUL AKTIF */
+.modul-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.modul-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--warm-gray);
+  border-radius: 10px;
+  border-left: 4px solid var(--teal-light);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.modul-item:hover { background: #EAF7EF; border-left-color: var(--sage); }
+.modul-item.gold { border-left-color: var(--gold); }
+.modul-item.blue { border-left-color: var(--blue); }
+.modul-num {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  min-width: 28px;
+}
+.modul-info { flex: 1; }
+.modul-title { font-weight: 600; font-size: 0.85rem; color: var(--text-dark); margin-bottom: 2px; }
+.modul-meta { font-size: 0.72rem; color: var(--text-soft); }
+.modul-progress { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 80px; }
+.modul-pct { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--teal-mid); }
+.modul-bar { width: 80px; height: 5px; background: var(--sage-light); border-radius: 999px; overflow: hidden; }
+.modul-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal-mid), var(--sage)); }
+
+/* TUGAS */
+.tugas-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.tugas-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--warm-gray);
+  border-radius: 10px;
+  border-left: 4px solid var(--red);
+}
+.tugas-item.done { border-left-color: var(--sage); opacity: 0.6; }
+.tugas-deadline {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--red);
+  min-width: 44px;
+  text-align: center;
+  line-height: 1.2;
+}
+.tugas-item.done .tugas-deadline { color: var(--sage); }
+.tugas-info { flex: 1; }
+.tugas-title { font-weight: 600; font-size: 0.85rem; color: var(--text-dark); margin-bottom: 2px; }
+.tugas-meta { font-size: 0.72rem; color: var(--text-soft); }
+.tugas-status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--red-light);
+  color: var(--red);
+  white-space: nowrap;
+  align-self: center;
+}
+.tugas-item.done .tugas-status { background: #EAF7EF; color: var(--sage); }
+
+/* PROGRESS BELAJAR */
+.progress-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.progress-big {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  color: white;
+}
+.progress-big-num {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.progress-big-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
+.progress-subjects { display: flex; flex-direction: column; gap: 0.6rem; }
+.subj-row { display: flex; flex-direction: column; gap: 4px; }
+.subj-top { display: flex; justify-content: space-between; font-size: 0.78rem; }
+.subj-name { font-weight: 500; color: var(--text-dark); }
+.subj-pct { font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--teal-mid); }
+.subj-bar { height: 6px; background: var(--sage-light); border-radius: 999px; overflow: hidden; }
+.subj-bar-fill { height: 100%; border-radius: 999px; }
+
+/* ASESMEN */
+.asesmen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+.asesmen-card {
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: var(--warm-gray);
+}
+.asesmen-card-title { font-weight: 600; font-size: 0.82rem; color: var(--text-dark); margin-bottom: 0.25rem; }
+.asesmen-card-date { font-size: 0.7rem; color: var(--text-soft); margin-bottom: 0.6rem; }
+.asesmen-pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.pill-upcoming { background: var(--gold-light); color: #9a6c0a; }
+.pill-done     { background: #EAF7EF; color: var(--sage); }
+.pill-process  { background: var(--blue-light); color: var(--blue); }
+
+/* NILAI */
+.nilai-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.nilai-big {
+  text-align: center;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: var(--warm-gray);
+}
+.nilai-big-num {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.nilai-big-num.gold  { color: #C8860E; }
+.nilai-big-num.teal  { color: var(--teal-mid); }
+.nilai-big-num.sage  { color: var(--sage); }
+.nilai-big-label { font-size: 0.7rem; color: var(--text-soft); }
+.nilai-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.nilai-table th {
+  background: var(--teal-dark);
+  color: white;
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+.nilai-table td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--warm-gray); }
+.nilai-table tr:hover td { background: var(--warm-gray); }
+.nilai-grade {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.grade-a { background: #EAF7EF; color: var(--sage); }
+.grade-b { background: var(--blue-light); color: var(--blue); }
+.grade-c { background: var(--gold-light); color: #C8860E; }
+
+/* SECTION TITLE */
+.section-title-bar {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-title-bar::after { content: ''; flex: 1; height: 1px; background: var(--warm-gray); }
+
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🎓</div>
+      <div>
+        <div class="sidebar-logo-text">Kegiatan Pembelajaran Murid</div>
+        <div class="sidebar-logo-sub">Portal Akademik</div>
+      </div>
+    </div>
+    <div class="sidebar-student">
+      <div class="sidebar-avatar" id="sb-avatar">PD</div>
+      <div>
+        <div class="sidebar-student-name" id="sb-name">Peserta Didik</div>
+        <div class="sidebar-student-role" id="sb-role">Paket A · Kelas 1 - 6</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Akademik</div>
+    <div class="nav-item active" onclick="showPanel(0)" id="nav-0">
+      <span class="nav-icon">📚</span> Modul Aktif
+      <span class="nav-badge" id="nbadge-0">12</span>
+    </div>
+    <div class="nav-item" onclick="showPanel(1)" id="nav-1">
+      <span class="nav-icon">📝</span> Tugas Belum Selesai
+      <span class="nav-badge" id="nbadge-1">3</span>
+    </div>
+    <div class="nav-item" onclick="showPanel(2)" id="nav-2">
+      <span class="nav-icon">📈</span> Progres Belajar
+    </div>
+    <div class="nav-item" onclick="showPanel(3)" id="nav-3">
+      <span class="nav-icon">🎯</span> Asesmen
+      <span class="nav-badge" id="nbadge-3">2</span>
+    </div>
+    <div class="nav-item" onclick="showPanel(4)" id="nav-4">
+      <span class="nav-icon">⭐</span> Nilai Rata-rata
+    </div>
+
+    <div class="nav-section-label" style="margin-top:1rem;">Lainnya</div>
+    <div class="nav-item" onclick="alert('Fitur segera hadir')">
+      <span class="nav-icon">📊</span> Rapor Digital
+    </div>
+    <div class="nav-item" onclick="alert('Fitur segera hadir')">
+      <span class="nav-icon">⚙️</span> Profil Saya
+    </div>
+  </nav>
+
+  <div class="sidebar-bottom">
+  <button class="logout-btn" onclick="goHome()">
+    <span>🚪</span> Keluar
+  </button>
+</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title" id="topbar-title">Modul Aktif</div>
+      <div class="topbar-sub">Tahun Ajaran 2026–2027 · Semester Genap</div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-pill">📅 Senin, 18 Okt 2023</span>
+      <span class="topbar-pill gold">🌿 PKBM Tanda Genap</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-greeting">Selamat datang kembali 👋</div>
+        <div class="welcome-name">Halo, <span id="wc-name">Peserta Didik!</span></div>
+        <div class="welcome-sub">Semangat belajar hari ini — kamu sudah hampir mencapai target semester ini.</div>
+      </div>
+      <div class="welcome-stats">
+        <div class="welcome-stat">
+          <div class="welcome-stat-val" id="welcome-progres">0%</div>
+          <div class="welcome-stat-label">Progres</div>
+        </div>
+        <div class="welcome-stat">
+          <div class="welcome-stat-val" id="welcome-average">82</div>
+          <div class="welcome-stat-label">Nilai Rata²</div>
+        </div>
+        <div class="welcome-stat">
+          <div class="welcome-stat-val">3</div>
+          <div class="welcome-stat-label">Tugas Pending</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 STAT CARDS -->
+    <div class="stat-cards">
+      <div class="stat-card teal active" id="card-0" onclick="showPanel(0)">
+        <div class="stat-card-icon">📚</div>
+        <div class="stat-card-label">Modul Aktif</div>
+        <div class="stat-card-val" id="stat-modul-total"></div>
+        <div class="stat-card-sub" id="stat-modul-sub"></div>
+      </div>
+      <div class="stat-card red" id="card-1" onclick="showPanel(1)">
+        <div class="stat-card-icon">📝</div>
+        <div class="stat-card-label">Tugas Aktif</div>
+        <div class="stat-card-val">3</div>
+        <div class="stat-card-sub">Target penyelesaian: 1 minggu</div>
+      </div>
+      <div class="stat-card gold" id="card-2" onclick="showPanel(2)">
+        <div class="stat-card-icon">📈</div>
+        <div class="stat-card-label">Progres Belajar</div>
+        <div class="stat-card-val" id="stat-progres-val">0%</div>
+        <div class="stat-card-sub" id="stat-progres-sub">Target semester: 80%</div>
+      </div>
+      <div class="stat-card blue" id="card-3" onclick="showPanel(3)">
+        <div class="stat-card-icon">🎯</div>
+        <div class="stat-card-label">Asesmen</div>
+        <div class="stat-card-val">2</div>
+        <div class="stat-card-sub">Jadwal bulan ini</div>
+      </div>
+      <div class="stat-card sage" id="card-4" onclick="showPanel(4)">
+        <div class="stat-card-icon">⭐</div>
+        <div class="stat-card-label">Nilai Rata-rata</div>
+        <div class="stat-card-val" id="stat-average">82</div>
+        <div class="stat-card-sub">Peringkat: Baik</div>
+      </div>
+    </div>
+
+    <!-- CONTENT PANEL -->
+    <div class="panel" id="main-panel">
+      <div class="panel-header">
+        <div class="panel-header-icon" id="ph-icon">📚</div>
+        <div>
+          <div class="panel-header-title" id="ph-title">Modul Aktif</div>
+          <div class="panel-header-sub" id="ph-sub">12 modul tersedia di semester ini</div>
+        </div>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+var MODULS = [
+  { num:'01', title:'Bahasa Indonesia — Membaca & Menulis', meta:'Paket A · Kelas 1,2,3,5,6', pct:90, accent:'', books:[
+    { title:'Bahasa Indonesia - Aku Bisa! (Kelas 1 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-aku-bisa-untuk-sd-mi-kelas-i-edisi-revisi' },
+    { title:'Bahasa Indonesia - Keluargaku Unik (Kelas 2 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-keluargaku-unik-untuk-sd-mi-kelas-ii-edisi-revisi' },
+    { title:'Bahasa Indonesia - Kawan Seiring (Kelas 3 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-kawan-seiring-untuk-sdmi-kelas-iii-edisi-revisi' },
+    { title:'Bahasa Indonesia - Bergerak Bersama (Kelas 5 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-bergerak-bersama-untuk-sd-mi-kelas-v-edisi-revisi' },
+    { title:'Bahasa Indonesia - Anak-anak Yang Mengubah Dunia (Kelas 6 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-anak-anak-yang-mengubah-dunia-untuk-sdmi-kelas-vi-edisi-revisi' },
+  ]},
+  { num:'02', title:'Matematika — Operasi Bilangan', meta:'Paket A · Kelas 1 - 6', pct:75, accent:'', books:[
+    { title:'Matematika (Kelas 1 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/Matematika-untuk-SDMI-Kelas-I' },
+    { title:'Matematika (Kelas 2 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/matematika-untuk-sdmi-kelas-ii' },
+    { title:'Matematika (Kelas 3 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/matematika-untuk-sdmi-kelas-iii' },
+    { title:'Matematika (Kelas 4 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/Matematika-untuk-SDMI-Kelas-IV' },
+    { title:'Matematika (Kelas 5 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/matematika-untuk-sdmi-kelas-v' },
+    { title:'Matematika (Kelas 6 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/matematika-untuk-sdmi-kelas-vi' },
+  ]},
+  { num:'03', title:'IPA — Makhluk Hidup & Lingkungan', meta:'Paket A · Kelas 3,4,5,6', pct:60, accent:'gold', books:[
+    { title:'IPAS (Kelas 3 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/ilmu-pengetahuan-alam-dan-sosial-untuk-sdmi-kelas-iii-edisi-revisi' },
+    { title:'IPAS (Kelas 4 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/ilmu-pengetahuan-alam-dan-sosial-untuk-sd-mi-kelas-iv-edisi-revisi' },
+    { title:'IPAS (Kelas 5 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/ilmu-pengetahuan-alam-dan-sosial-untuk-sd-mi-kelas-v-edisi-revisi' },
+    { title:'IPAS (Kelas 6 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/ilmu-pengetahuan-alam-dan-sosial-untuk-sdmi-kelas-vi-edisi-revisi' },
+  ]},
+  { num:'04', title:'IPS — Keragaman Sosial Budaya', meta:'Paket A', pct:80, accent:'', books:[]},
+  { num:'05', title:'PKn — Hak & Kewajiban Warga Negara', meta:'Paket A · Kelas 1 - 6', pct:50, accent:'gold', books:[
+    { title:'Pancasila (Kelas 1 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-pancasila-untuk-sdmi-kelas-i' },
+    { title:'Pancasila (Kelas 2 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-pancasila-untuk-sdmi-kelas-ii' },
+    { title:'Pancasila (Kelas 3 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-pancasila-untuk-sdmi-kelas-iii' },
+    { title:'Pancasila (Kelas 4 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-pancasila-untuk-sdmi-kelas-iv' },
+    { title:'Pancasila (Kelas 5 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka' },
+    { title:'Pancasila (Kelas 6 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-pancasila-untuk-sdmi-kelas-vi' },
+  ]},
+  { num:'06', title:'Pendidikan Agama & Budi Pekerti', meta:'Paket A · Kelas 1 - 6', pct:85, accent:'', books:[
+    { title:'Agama Islam (Kelas 1 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-sd-kelas-i' },
+    { title:'Agama Katholik (Kelas 1 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-katolik-dan-budi-pekerti-untuk-sd-kelas-i' },
+    { title:'Agama Kristen (Kelas 1 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-kristen-dan-budi-pekerti-untuk-sd-kelas-i'},
+    { title:'Agama Islam (Kelas 2 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-sd-kelas-ii' },
+    { title:'Agama Katholik (Kelas 2 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-katolik-dan-budi-pekerti-untuk-sd-kelas-ii' },
+    { title:'Agama Kristen (Kelas 2 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-kristen-dan-budi-pekerti-untuk-sd-kelas-ii' },
+    { title:'Agama Islam (Kelas 3 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-sdmi-kelas-iii' },
+    { title:'Agama Katholik (Kelas 3 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-katolik-dan-budi-pekerti-untuk-sd-kelas-iii' },
+    { title:'Agama Kristen (Kelas 3 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-kristen-dan-budi-pekerti-untuk-sd-kelas-iii' },
+    { title:'Agama Islam (Kelas 4 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-sd-kelas-iv' },
+    { title:'Agama Katholik (Kelas 4 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-katolik-dan-budi-pekerti-untuk-sd-kelas-iv' },
+    { title:'Agama Kristen (Kelas 4 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-kristen-dan-budi-pekerti-untuk-sd-kelas-iv' },
+    { title:'Agama Islam (Kelas 5 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-sd-kelas-v' },
+    { title:'Agama Katholik (Kelas 5 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-katolik-dan-budi-pekerti-untuk-sd-kelas-v' },
+    { title:'Agama Kristen (Kelas 5 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-kristen-dan-budi-pekerti-untuk-sd-kelas-v' },
+    { title:'Agama Islam (Kelas 6 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-sdmi-kelas-vi' },
+    { title:'Agama Katholik (Kelas 6 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-katolik-dan-budi-pekerti-untuk-sd-kelas-vi' },
+    { title:'Agama Kristen (Kelas 6 SD)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-kristen-dan-budi-pekerti-untuk-sd-kelas-vi' },
+  ]},
+  { num:'07', title:'Seni Budaya & Prakarya', meta:'Paket A', pct:40, accent:'blue', books:[]},
+  { num:'08', title:'Pendidikan Jasmani & Kesehatan', meta:'Paket A · Kelas 1,2,4,5', pct:70, accent:'', books:[
+    { title:'PJOK (Kelas 1 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-jasmani-olahraga-dan-kesehatan-untuk-sd-mi-kelas-i' },
+    { title:'PJOK (Kelas 2 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-jasmani-olahraga-dan-kesehatan-untuk-sdmi-kelas-ii' },
+    { title:'PJOK (Kelas 4 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-jasmani-olahraga-dan-kesehatan-untuk-sd-mi-kelas-iv' },
+    { title:'PJOK (Kelas 5 SD/MI)', url:'https://buku.kemendikdasmen.go.id/katalog/pendidikan-jasmani-olahraga-dan-kesehatan-untuk-sdmi-kelas-v' },
+  ]},
+];
+
+const PANELS = [
+  { icon:'📚', title:'Modul Aktif', sub: MODULS.length + ' modul · ' + MODULS.reduce(function(s,m){ return s + m.books.length; }, 0) + ' buku tersedia', render: renderModul },
+  { icon:'📝', title:'Tugas Belum Selesai', sub:'3 tugas menunggu penyelesaian', render: renderTugas },
+  { icon:'📈', title:'Progres Belajar', sub:'Perkembangan belajar Anda semester ini', render: renderProgres },
+  { icon:'🎯', title:'Asesmen & Ujian', sub:'Jadwal asesmen dan riwayat nilai ujian', render: renderAsesmen },
+  { icon:'⭐', title:'Nilai Rata-rata', sub:'Rekap nilai seluruh mata pelajaran', render: renderNilai },
+];
+
+let activePanel = 0;
+
+window.onload = function() {
+  var user = JSON.parse(localStorage.getItem('current-user') || 'null');
+    if (!user) {
+        window.location.href = 'login-murid.html';
+        return;
+    }
+  var totalBuku = MODULS.reduce(function(s,m){ return s + m.books.length; }, 0);
+  document.getElementById('stat-modul-total').textContent = MODULS.length;
+  document.getElementById('stat-modul-sub').textContent = totalBuku + ' buku tersedia';
+  document.getElementById('nbadge-0').textContent = MODULS.length;
+  var readData = getReadBooks();
+  var totalRead = MODULS.reduce(function(s,m,i){
+    return s + (readData[i] ? readData[i].length : 0);
+  }, 0);
+  var overallPct = totalBuku > 0 ? Math.round((totalRead / totalBuku) * 100) : 0;
+  document.getElementById('stat-progres-val').textContent = overallPct + '%';
+  document.getElementById('stat-progres-sub').textContent = overallPct >= 80
+    ? '🔓 Asesmen siap dibuka!'
+    : 'Target: 80% · Sisa ' + (80 - overallPct) + '% lagi';
+  showPanel(0);
+};
+
+function showPanel(i) {
+  activePanel = i;
+  // update cards
+  for (var j = 0; j < 5; j++) {
+    document.getElementById('card-' + j).classList.toggle('active', j === i);
+    document.getElementById('nav-' + j).classList.toggle('active', j === i);
+  }
+  var p = PANELS[i];
+  document.getElementById('ph-icon').textContent  = p.icon;
+  document.getElementById('ph-title').textContent = p.title;
+  document.getElementById('ph-sub').textContent   = p.sub;
+  document.getElementById('topbar-title').textContent = p.title;
+  document.getElementById('panel-body').innerHTML = '';
+  p.render(document.getElementById('panel-body'));
+}
+
+// ── RENDER MODUL ──
+function renderModul(body) {
+  var moduls = MODULS;
+
+  body.innerHTML = '<div class="section-title-bar">📖 Daftar Modul Aktif</div>'
+    + '<div class="modul-list" id="modul-list">'
+    + moduls.map(function(m, i) {
+        var hasBooks = m.books.length > 0;
+        var pct = hasBooks ? getModulPct(i, m.books.length) : 0;
+        var bookLabel = ' · <span style="color:' + (hasBooks ? 'var(--teal-mid)' : 'var(--text-soft)') + ';font-weight:600;">📚 ' + m.books.length + ' buku tersedia</span>';
+
+        return '<div class="modul-item ' + m.accent + '"'
+          + ' onclick="' + (hasBooks ? 'toggleBooks(' + i + ')' : 'showNoBooks(' + i + ')') + '"'
+          + ' style="cursor:pointer;"'
+          + ' id="modul-' + i + '">'
+          + '<div class="modul-num">' + m.num + '</div>'
+          + '<div class="modul-info">'
+          +   '<div class="modul-title">' + m.title + '</div>'
+          +   '<div class="modul-meta">' + m.meta + bookLabel + '</div>'
+          + '</div>'
+          + '<div class="modul-progress">'
+          +   '<div class="modul-pct" id="pct-' + i + '">' + pct + '%</div>'
+          +   '<div class="modul-bar"><div class="modul-bar-fill" id="bar-' + i + '" style="width:' + pct + '%"></div></div>'
+          + '</div>'
+          + '<div style="margin-left:0.5rem;font-size:0.8rem;color:var(--text-soft);" id="arrow-' + i + '">▶</div>'
+          + '</div>'
+          + '<div id="books-' + i + '" style="display:none;margin:0.25rem 0 0.5rem 2.5rem;padding:0.85rem 1rem;background:var(--warm-gray);border-radius:10px;border-left:3px solid var(--teal-light);">'
+          + (hasBooks
+              ? '<div style="font-family:Poppins,sans-serif;font-weight:600;font-size:0.75rem;color:var(--text-mid);margin-bottom:0.6rem;text-transform:uppercase;letter-spacing:0.06em;">📚 Pilih Buku</div>'
+                + m.books.map(function(b, j) {
+                    var readData = getReadBooks();
+                    var isRead = readData[i] && readData[i].indexOf(j) !== -1;
+                    return '<a href="' + b.url + '" target="_blank" rel="noopener"'
+                      + ' onclick="handleBookClick(' + i + ',' + j + ', event)"'
+                      + ' id="book-' + i + '-' + j + '"'
+                      + ' style="display:flex;align-items:center;gap:0.6rem;padding:0.55rem 0.7rem;margin-bottom:0.4rem;background:' + (isRead ? '#EAF7EF' : 'white') + ';border-radius:8px;border:1px solid var(--sage-light);text-decoration:none;color:var(--text-dark);font-size:0.8rem;font-weight:500;"'
+                      + ' onmouseover="this.style.borderColor=\'var(--teal-light)\'"'
+                      + ' onmouseout="this.style.borderColor=\'var(--sage-light)\'">'
+                      + '<span style="font-size:1rem;">' + (isRead ? '✅' : '📖') + '</span> ' + b.title
+                      + '<span style="margin-left:auto;font-size:0.7rem;color:var(--teal-mid);">' + (isRead ? 'Sudah dibaca' : 'Buka →') + '</span>'
+                      + '</a>';
+                  }).join('')
+              : '<div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.75rem;background:white;border-radius:8px;border:1px dashed var(--sage-light);">'
+                + '<span style="font-size:1.1rem;">📭</span>'
+                + '<div>'
+                +   '<div style="font-size:0.78rem;font-weight:600;color:var(--text-mid);">Ebook belum tersedia</div>'
+                +   '<div style="font-size:0.7rem;color:var(--text-soft);">Segera hadir — pantau update selanjutnya</div>'
+                + '</div>'
+                + '</div>'
+            )
+          + '</div>';
+      }).join('')
+    + '</div>';
+}
+
+function toggleBooks(i) {
+  var panel = document.getElementById('books-' + i);
+  var arrow = document.getElementById('arrow-' + i);
+  var isOpen = panel.style.display !== 'none';
+  panel.style.display = isOpen ? 'none' : 'block';
+  if (arrow) arrow.textContent = isOpen ? '▶' : '▼';
+}
+
+function showNoBooks(i) {
+  var panel = document.getElementById('books-' + i);
+  var arrow = document.getElementById('arrow-' + i);
+  var isOpen = panel.style.display !== 'none';
+  panel.style.display = isOpen ? 'none' : 'block';
+  if (arrow) arrow.textContent = isOpen ? '▶' : '▼';
+}
+
+function handleBookClick(modulIdx, bookIdx, event) {
+  event.preventDefault();
+  markBookRead(modulIdx, bookIdx);
+
+  var totalBooks = MODULS[modulIdx].books.length;
+  var newPct = getModulPct(modulIdx, totalBooks);
+  var barEl = document.getElementById('bar-' + modulIdx);
+  var pctEl = document.getElementById('pct-' + modulIdx);
+  if (barEl) barEl.style.width = newPct + '%';
+  if (pctEl) pctEl.textContent = newPct + '%';
+
+  var bookEl = document.getElementById('book-' + modulIdx + '-' + bookIdx);
+  if (bookEl) {
+    bookEl.querySelector('span').textContent = '✅';
+    bookEl.lastElementChild.textContent = 'Sudah dibaca';
+    bookEl.style.background = '#EAF7EF';
+  }
+
+  var url = MODULS[modulIdx].books[bookIdx].url;
+  window.open(url, '_blank');
+}
+
+function getReadBooks() {
+  return JSON.parse(localStorage.getItem('pkbm-read-books') || '{}');
+}
+
+function markBookRead(modulIdx, bookIdx) {
+  var data = getReadBooks();
+  if (!data[modulIdx]) data[modulIdx] = [];
+  if (data[modulIdx].indexOf(bookIdx) === -1) data[modulIdx].push(bookIdx);
+  localStorage.setItem('pkbm-read-books', JSON.stringify(data));
+}
+
+function getModulPct(modulIdx, totalBooks) {
+  if (totalBooks === 0) return 0;
+  var data = getReadBooks();
+  var read = data[modulIdx] ? data[modulIdx].length : 0;
+  return Math.round((read / totalBooks) * 100);
+}
+
+// ── RENDER TUGAS ──
+function renderTugas(body) {
+  var readData = getReadBooks();
+
+  // Kumpulkan semua buku yang belum dibaca dari MODULS
+  var unreadBooks = [];
+  MODULS.forEach(function(m, modulIdx) {
+    if (m.books.length === 0) return; // skip modul tanpa buku
+    m.books.forEach(function(b, bookIdx) {
+      var isRead = readData[modulIdx] && readData[modulIdx].indexOf(bookIdx) !== -1;
+      if (!isRead) {
+        unreadBooks.push({
+          modulIdx: modulIdx,
+          bookIdx:  bookIdx,
+          modulTitle: m.title,
+          bookTitle:  b.title,
+          url:        b.url,
+          totalBooks: m.books.length,
+          readBooks:  readData[modulIdx] ? readData[modulIdx].length : 0,
+        });
+      }
+    });
+  });
+
+  // Update badge di sidebar dan stat card
+  document.getElementById('nbadge-1').textContent = unreadBooks.length;
+
+  var html = '<div class="section-title-bar">📚 Ebook Belum Dibaca</div>';
+
+  if (unreadBooks.length === 0) {
+    html += '<div style="text-align:center;padding:2.5rem 1rem;background:var(--warm-gray);border-radius:12px;">'
+      + '<div style="font-size:2.5rem;margin-bottom:0.75rem;">🎉</div>'
+      + '<div style="font-family:Poppins,sans-serif;font-weight:700;font-size:1rem;color:var(--teal-dark);margin-bottom:0.35rem;">Semua ebook sudah dibaca!</div>'
+      + '<div style="font-size:0.8rem;color:var(--text-soft);">Progres belajar Anda sudah lengkap untuk semua modul yang tersedia.</div>'
+      + '</div>';
+  } else {
+    // Group by modul
+    var byModul = {};
+    unreadBooks.forEach(function(item) {
+      if (!byModul[item.modulIdx]) {
+        byModul[item.modulIdx] = {
+          title: item.modulTitle,
+          totalBooks: item.totalBooks,
+          readBooks: item.readBooks,
+          books: []
+        };
+      }
+      byModul[item.modulIdx].books.push(item);
+    });
+
+    html += '<div style="display:flex;flex-direction:column;gap:1rem;">';
+    Object.keys(byModul).forEach(function(modulIdx) {
+      var grp  = byModul[modulIdx];
+      var pct  = Math.round((grp.readBooks / grp.totalBooks) * 100);
+      var left = grp.totalBooks - grp.readBooks;
+
+      html += '<div style="background:var(--warm-gray);border-radius:10px;overflow:hidden;">'
+        // header modul
+        + '<div style="padding:0.85rem 1.1rem;border-bottom:1px solid rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;">'
+        +   '<div>'
+        +     '<div style="font-family:Poppins,sans-serif;font-weight:600;font-size:0.85rem;color:var(--teal-dark);">' + grp.title + '</div>'
+        +     '<div style="font-size:0.7rem;color:var(--text-soft);margin-top:2px;">' + left + ' dari ' + grp.totalBooks + ' buku belum dibaca</div>'
+        +   '</div>'
+        +   '<div style="text-align:right;min-width:80px;">'
+        +     '<div style="font-family:Poppins,sans-serif;font-weight:700;font-size:0.85rem;color:var(--teal-mid);">' + pct + '%</div>'
+        +     '<div style="width:80px;height:5px;background:var(--sage-light);border-radius:999px;margin-top:4px;overflow:hidden;">'
+        +       '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,var(--teal-mid),var(--sage));border-radius:999px;"></div>'
+        +     '</div>'
+        +   '</div>'
+        + '</div>'
+        // daftar buku belum dibaca
+        + '<div style="padding:0.6rem 1.1rem;">'
+        + grp.books.map(function(item) {
+            return '<a href="' + item.url + '" target="_blank" rel="noopener"'
+              + ' onclick="handleBookClick(' + item.modulIdx + ',' + item.bookIdx + ', event)"'
+              + ' id="book-' + item.modulIdx + '-' + item.bookIdx + '"'
+              + ' style="display:flex;align-items:center;gap:0.6rem;padding:0.5rem 0.65rem;margin-bottom:0.35rem;background:white;border-radius:8px;border:1px solid var(--sage-light);text-decoration:none;color:var(--text-dark);font-size:0.8rem;font-weight:500;"'
+              + ' onmouseover="this.style.borderColor=\'var(--teal-light)\';this.style.background=\'#EAF7EF\'"'
+              + ' onmouseout="this.style.borderColor=\'var(--sage-light)\';this.style.background=\'white\'">'
+              + '<span style="font-size:1rem;">📖</span>' + item.bookTitle
+              + '<span style="margin-left:auto;font-size:0.7rem;color:var(--teal-mid);">Buka →</span>'
+              + '</a>';
+          }).join('')
+        + '</div>'
+        + '</div>';
+    });
+    html += '</div>';
+  }
+
+  // Tugas manual (tetap tampil di bawah)
+  html += '<div class="section-title-bar" style="margin-top:1.5rem;">📝 Tugas dari Tutor</div>'
+    + '<div class="tugas-list">'
+    + [
+        { day:'19', month:'Okt', title:'Latihan Soal Matematika Bab 3', meta:'Matematika · Tutor: Ibu Siti', status:'Belum', done:false },
+        { day:'21', month:'Okt', title:'Rangkuman IPA — Ekosistem', meta:'IPA · Tutor: Pak Rizky', status:'Belum', done:false },
+        { day:'25', month:'Okt', title:'Tugas PKn — Wawancara Warga', meta:'PKn · Tutor: Ibu Dian', status:'Belum', done:false },
+        { day:'15', month:'Okt', title:'Karangan Bahasa Indonesia', meta:'B. Indonesia · Tutor: Pak Ahmad', status:'Selesai', done:true },
+        { day:'12', month:'Okt', title:'Gambar Seni Budaya', meta:'SBdP · Tutor: Ibu Dian', status:'Selesai', done:true },
+      ].map(function(t) {
+        return '<div class="tugas-item ' + (t.done?'done':'') + '">'
+          + '<div class="tugas-deadline">' + t.day + '<br><small>' + t.month + '</small></div>'
+          + '<div class="tugas-info"><div class="tugas-title">' + t.title + '</div><div class="tugas-meta">' + t.meta + '</div></div>'
+          + '<div class="tugas-status">' + t.status + '</div>'
+          + '</div>';
+      }).join('')
+    + '</div>';
+
+  body.innerHTML = html;
+}
+
+// ── RENDER PROGRES ──
+function renderProgres(body) {
+  var readData = getReadBooks();
+
+  // Hitung progress per modul dari data nyata
+  var totalAllBooks = 0;
+  var totalReadBooks = 0;
+  var modulStats = MODULS.map(function(m, i) {
+    var read = readData[i] ? readData[i].length : 0;
+    totalAllBooks  += m.books.length;
+    totalReadBooks += read;
+    var pct = m.books.length > 0 ? Math.round((read / m.books.length) * 100) : 0;
+    return { title: m.title, pct: pct, read: read, total: m.books.length };
+  });
+
+  // Persentase keseluruhan
+  var overallPct = totalAllBooks > 0 ? Math.round((totalReadBooks / totalAllBooks) * 100) : 0;
+
+  // Warna bar per modul
+  var colors = ['#1E8077','#E8A838','#4A90D9','#6BAA8E','#E05252','#9B59B6','#E8A838','#1E8077'];
+
+  // Apakah unlock asesmen (>= 80%)
+  var unlockAsesmen = overallPct >= 80;
+
+  var html = '<div class="progress-overview">'
+    // Lingkaran besar progress keseluruhan
+    + '<div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:12px;padding:1.5rem;text-align:center;color:white;">'
+    +   '<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:3rem;color:' + (unlockAsesmen ? 'var(--gold)' : 'var(--gold)') + ';line-height:1;">' + overallPct + '%</div>'
+    +   '<div style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin-top:0.25rem;">Progres Keseluruhan</div>'
+    +   '<div style="margin-top:0.85rem;height:6px;background:rgba(255,255,255,0.15);border-radius:999px;overflow:hidden;">'
+    +     '<div style="height:100%;width:' + overallPct + '%;background:var(--gold);border-radius:999px;transition:width 0.6s;"></div>'
+    +   '</div>'
+    +   '<div style="margin-top:0.75rem;font-size:0.72rem;color:rgba(255,255,255,0.5);">' + totalReadBooks + ' dari ' + totalAllBooks + ' buku dibaca</div>'
+    // Status unlock asesmen
+    +   '<div style="margin-top:1rem;padding:0.5rem 0.75rem;border-radius:8px;background:' + (unlockAsesmen ? 'rgba(232,168,56,0.25)' : 'rgba(255,255,255,0.08)') + ';font-size:0.72rem;font-weight:600;color:' + (unlockAsesmen ? 'var(--gold)' : 'rgba(255,255,255,0.4)') + ';">'
+    +     (unlockAsesmen ? '🔓 Asesmen terbuka!' : '🔒 Selesaikan 80% untuk buka Asesmen')
+    +   '</div>'
+    + '</div>'
+    // Progress per mata pelajaran
+    + '<div style="display:flex;flex-direction:column;gap:0.6rem;">'
+    + modulStats.map(function(s, i) {
+        return '<div class="subj-row">'
+          + '<div class="subj-top">'
+          +   '<span class="subj-name" style="font-size:0.75rem;">' + s.title.split('—')[0].trim() + '</span>'
+          +   '<span class="subj-pct" style="font-size:0.72rem;">' + s.pct + '% <span style="color:var(--text-soft);font-weight:400;">(' + s.read + '/' + s.total + ')</span></span>'
+          + '</div>'
+          + '<div class="subj-bar"><div class="subj-bar-fill" style="width:' + s.pct + '%;background:' + colors[i] + ';"></div></div>'
+          + '</div>';
+      }).join('')
+    + '</div>'
+    + '</div>'
+
+    // Tombol masuk asesmen
+    + '<div style="margin-top:1.25rem;padding:1rem 1.25rem;border-radius:10px;background:' + (unlockAsesmen ? 'linear-gradient(135deg,#EAF7EF,#D4F0E3)' : 'var(--warm-gray)') + ';border:1px solid ' + (unlockAsesmen ? 'var(--sage-light)' : 'var(--border,#eee)') + ';display:flex;align-items:center;justify-content:space-between;gap:1rem;">'
+    +   '<div>'
+    +     '<div style="font-family:Poppins,sans-serif;font-weight:600;font-size:0.88rem;color:' + (unlockAsesmen ? 'var(--teal-dark)' : 'var(--text-soft)') + ';">🎯 Asesmen & Ujian</div>'
+    +     '<div style="font-size:0.75rem;color:var(--text-soft);margin-top:2px;">' + (unlockAsesmen ? 'Progress Anda sudah mencapai ' + overallPct + '% — Asesmen siap diikuti!' : 'Selesaikan minimal 80% ebook untuk membuka akses asesmen') + '</div>'
+    +   '</div>'
+    +   '<button onclick="' + (unlockAsesmen ? 'showPanel(3)' : '') + '"'
+    +     ' style="padding:0.6rem 1.1rem;border-radius:8px;border:none;font-family:Poppins,sans-serif;font-weight:700;font-size:0.78rem;cursor:' + (unlockAsesmen ? 'pointer' : 'not-allowed') + ';background:' + (unlockAsesmen ? 'var(--teal-mid)' : 'var(--sage-light)') + ';color:' + (unlockAsesmen ? 'white' : 'var(--text-soft)') + ';white-space:nowrap;flex-shrink:0;">'
+    +     (unlockAsesmen ? 'Mulai Asesmen →' : '🔒 Terkunci')
+    +   '</button>'
+    + '</div>'
+
+    // Aktivitas mingguan
+    + '<div class="section-title-bar" style="margin-top:1.25rem;">📅 Aktivitas Belajar Minggu Ini</div>'
+    + '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;text-align:center;">'
+    + ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(function(d, i) {
+        var h = [45,60,30,75,50,20,0][i];
+        return '<div>'
+          + '<div style="font-size:0.65rem;color:var(--text-soft);margin-bottom:0.35rem;">' + d + '</div>'
+          + '<div style="height:60px;background:var(--warm-gray);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;">'
+          +   '<div style="width:100%;height:' + h + '%;background:linear-gradient(180deg,var(--teal-light),var(--sage));border-radius:6px;"></div>'
+          + '</div>'
+          + '<div style="font-size:0.62rem;color:var(--text-soft);margin-top:3px;">' + (h ? h + 'm' : '–') + '</div>'
+          + '</div>';
+      }).join('')
+    + '</div>';
+
+  body.innerHTML = html;
+}
+
+// ── RENDER ASESMEN ──
+function renderAsesmen(body) {
+  var items = [
+    { title:'Asesmen Tengah Semester (ATS)', date:'25 November 2023', status:'upcoming', label:'Akan Datang' },
+    { title:'Asesmen Akhir Semester (AAS)',  date:'18 Desember 2023',  status:'upcoming', label:'Akan Datang' },
+    { title:'Asesmen Diagnostik Awal',       date:'17 Juli 2023',      status:'done',     label:'Selesai' },
+    { title:'Ujian Praktek Seni Budaya',     date:'10 Oktober 2023',   status:'done',     label:'Selesai' },
+  ];
+  body.innerHTML = '<div class="section-title-bar">🗓 Jadwal Asesmen</div>'
+    + '<div class="asesmen-grid">'
+    + items.map(function(a) {
+        var pill = a.status === 'upcoming' ? 'pill-upcoming' : 'pill-done';
+        return '<div class="asesmen-card">'
+          + '<div class="asesmen-card-title">' + a.title + '</div>'
+          + '<div class="asesmen-card-date">📅 ' + a.date + '</div>'
+          + '<span class="asesmen-pill ' + pill + '">' + a.label + '</span>'
+          + '</div>';
+      }).join('')
+    + '</div>'
+    + '<div class="section-title-bar" style="margin-top:0.5rem;">📋 Catatan Penting</div>'
+    + '<div style="background:var(--gold-light);border:1px solid rgba(232,168,56,0.3);border-radius:10px;padding:1rem 1.1rem;font-size:0.8rem;color:var(--text-mid);">'
+    + '⚠️ <strong>AN (Asesmen Nasional) & UPK</strong> — wajib hadir tatap muka sesuai ketentuan lokasi masing-masing. Pastikan kehadiran tepat waktu.'
+    + '</div>';
+}
+
+// ── RENDER NILAI ──
+function renderNilai(body) {
+  var nilai = [
+    { mapel:'Bahasa Indonesia', uh:'88', uts:'85', uas:'90', avg:'88', grade:'A' },
+    { mapel:'Matematika',       uh:'78', uts:'80', uas:'82', avg:'80', grade:'B' },
+    { mapel:'IPA',              uh:'72', uts:'75', uas:'78', avg:'75', grade:'B' },
+    { mapel:'IPS',              uh:'84', uts:'82', uas:'86', avg:'84', grade:'A' },
+    { mapel:'PKn',              uh:'80', uts:'78', uas:'82', avg:'80', grade:'B' },
+    { mapel:'Pendidikan Agama', uh:'90', uts:'88', uas:'92', avg:'90', grade:'A' },
+    { mapel:'SBdP',             uh:'75', uts:'76', uas:'78', avg:'76', grade:'B' },
+    { mapel:'PJOK',             uh:'82', uts:'80', uas:'84', avg:'82', grade:'A' },
+  ];
+  body.innerHTML = '<div class="nilai-summary">'
+    + '<div class="nilai-big"><div class="nilai-big-num gold">82</div><div class="nilai-big-label">Rata-rata Keseluruhan</div></div>'
+    + '<div class="nilai-big"><div class="nilai-big-num teal">90</div><div class="nilai-big-label">Nilai Tertinggi</div></div>'
+    + '<div class="nilai-big"><div class="nilai-big-num sage">75</div><div class="nilai-big-label">Nilai Terendah</div></div>'
+    + '</div>'
+    + '<div class="section-title-bar">📊 Rincian Nilai Per Mata Pelajaran</div>'
+    + '<table class="nilai-table"><thead><tr><th>Mata Pelajaran</th><th>Nilai Harian</th><th>UTS</th><th>UAS</th><th>Rata-rata</th><th>Grade</th></tr></thead><tbody>'
+    + nilai.map(function(n) {
+        var gc = n.grade === 'A' ? 'grade-a' : n.grade === 'B' ? 'grade-b' : 'grade-c';
+        return '<tr><td><strong>' + n.mapel + '</strong></td><td>' + n.uh + '</td><td>' + n.uts + '</td><td>' + n.uas + '</td><td><strong>' + n.avg + '</strong></td><td><span class="nilai-grade ' + gc + '">' + n.grade + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table>';
+}
+
+// ── UPDATE PROGRES ──
+function updateProgress(progress) {
+
+    // Update kartu progres
+    document.getElementById('stat-progres-val').textContent =
+        progress + '%';
+
+    // Update welcome banner
+    document.getElementById('welcome-progres').textContent =
+        progress + '%';
+}
+
+// ── UPDATE AVEGARE ──
+function syncAverage() {
+    const nilai = document.getElementById('stat-average').textContent;
+    document.getElementById('welcome-average').textContent = nilai;
+}
+
+// ── GO HOME ──
+function goHome() {
+  localStorage.removeItem('current-user');
+    window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

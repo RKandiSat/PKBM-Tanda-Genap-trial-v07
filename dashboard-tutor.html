@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>Dashboard Tutor — PKBM Tanda Genap</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark:#0D3B38;--teal-mid:#155F59;--teal-light:#1E8077;
+  --sage:#6BAA8E;--sage-light:#C4E0D4;
+  --gold:#E8A838;--gold-light:#FBE9BB;
+  --cream:#FAFAF7;--warm-gray:#F2F0EB;
+  --text-dark:#1A2B29;--text-mid:#3D5552;--text-soft:#7A9490;
+  --white:#FFFFFF;
+  --red:#E05252;--red-light:#FDEAEA;
+  --blue:#4A90D9;--blue-light:#EBF3FD;
+  --purple:#9B59B6;--purple-light:#F3EBF9;
+  --orange:#E8873A;--orange-light:#FEF0E3;
+  --radius:14px;
+  --shadow-sm:0 2px 8px rgba(13,59,56,0.08);
+  --shadow-md:0 6px 24px rgba(13,59,56,0.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;display:flex;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:240px;height:100vh;background:linear-gradient(180deg,var(--teal-dark) 0%,#0a2e2b 100%);display:flex;flex-direction:column;z-index:100;}
+.sidebar-top{padding:1.5rem 1.25rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.sidebar-logo{display:flex;align-items:center;gap:0.65rem;margin-bottom:1.1rem;}
+.sidebar-logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sidebar-logo-text{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.78rem;color:var(--white);line-height:1.25;}
+.sidebar-logo-sub{font-size:0.62rem;color:rgba(255,255,255,0.45);font-weight:400;}
+.sidebar-user{display:flex;align-items:center;gap:0.65rem;}
+.sidebar-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f0c030);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.88rem;color:var(--teal-dark);flex-shrink:0;}
+.sidebar-user-name{font-size:0.8rem;font-weight:600;color:var(--white);line-height:1.2;}
+.sidebar-user-role{font-size:0.65rem;color:rgba(255,255,255,0.45);}
+.sidebar-nav{flex:1;padding:1rem 0.75rem;overflow-y:auto;}
+.nav-section-label{font-family:'Poppins',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0.5rem 0.5rem 0.35rem;margin-top:0.5rem;}
+.nav-item{display:flex;align-items:center;gap:0.65rem;padding:0.6rem 0.75rem;border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:2px;color:rgba(255,255,255,0.6);font-size:0.8rem;}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:var(--white);}
+.nav-item.active{background:var(--gold);color:var(--teal-dark);font-weight:600;}
+.nav-icon{font-size:0.95rem;flex-shrink:0;opacity:0.8;}
+.nav-item.active .nav-icon{opacity:1;}
+.nav-badge{margin-left:auto;background:var(--red);color:white;border-radius:20px;padding:0.1rem 0.45rem;font-size:0.6rem;font-weight:700;}
+.nav-item.active .nav-badge{background:var(--teal-dark);color:var(--gold);}
+.sidebar-bottom{padding:0.75rem;border-top:1px solid rgba(255,255,255,0.08);}
+.logout-btn{display:flex;align-items:center;gap:0.65rem;padding:0.65rem 0.75rem;border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.45);font-size:0.82rem;transition:all 0.15s;width:100%;background:none;border:none;text-align:left;}
+.logout-btn:hover{background:rgba(255,255,255,0.06);color:var(--red);}
+
+/* MAIN */
+.main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--white);border-bottom:1px solid rgba(13,59,56,0.08);padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--text-dark);}
+.topbar-sub{font-size:0.75rem;color:var(--text-soft);margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:0.75rem;}
+.topbar-pill{background:var(--warm-gray);border-radius:20px;padding:0.35rem 0.85rem;font-size:0.75rem;color:var(--text-mid);font-weight:500;}
+.topbar-pill.gold{background:var(--gold-light);color:#9a6c0a;}
+.content{padding:2rem;flex:1;}
+
+/* WELCOME */
+.welcome-banner{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal-mid) 60%,var(--teal-light) 100%);border-radius:var(--radius);padding:1.75rem 2rem;margin-bottom:1.75rem;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
+.welcome-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.welcome-banner::after{content:'';position:absolute;bottom:-30px;left:40%;width:120px;height:120px;border-radius:50%;background:rgba(232,168,56,0.1);}
+.welcome-text{position:relative;z-index:1;}
+.welcome-greeting{font-size:0.8rem;color:rgba(255,255,255,0.6);margin-bottom:0.3rem;}
+.welcome-name{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;color:var(--white);margin-bottom:0.35rem;}
+.welcome-name span{color:var(--gold);}
+.welcome-sub{font-size:0.8rem;color:rgba(255,255,255,0.6);}
+.welcome-stats{position:relative;z-index:1;display:flex;gap:1rem;}
+.welcome-stat{text-align:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:0.75rem 1rem;}
+.welcome-stat-val{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--gold);line-height:1;}
+.welcome-stat-label{font-size:0.65rem;color:rgba(255,255,255,0.55);margin-top:3px;}
+
+/* STAT CARDS — 4 per row then 4 */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem;}
+.stat-cards-2{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem;}
+.stat-card{background:var(--white);border-radius:var(--radius);padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm);border:2px solid transparent;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;}
+.stat-card.teal::before{background:var(--teal-mid);}
+.stat-card.gold::before{background:var(--gold);}
+.stat-card.blue::before{background:var(--blue);}
+.stat-card.sage::before{background:var(--sage);}
+.stat-card.red::before{background:var(--red);}
+.stat-card.purple::before{background:var(--purple);}
+.stat-card.orange::before{background:var(--orange);}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.stat-card.active{border-color:var(--gold);box-shadow:0 6px 20px rgba(232,168,56,0.2);}
+.stat-card-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:0.75rem;}
+.stat-card.teal   .stat-card-icon{background:rgba(21,95,89,0.1);}
+.stat-card.gold   .stat-card-icon{background:var(--gold-light);}
+.stat-card.blue   .stat-card-icon{background:var(--blue-light);}
+.stat-card.sage   .stat-card-icon{background:var(--sage-light);}
+.stat-card.red    .stat-card-icon{background:var(--red-light);}
+.stat-card.purple .stat-card-icon{background:var(--purple-light);}
+.stat-card.orange .stat-card-icon{background:var(--orange-light);}
+.stat-card-label{font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-soft);margin-bottom:0.3rem;}
+.stat-card-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;line-height:1;margin-bottom:0.25rem;}
+.stat-card.teal   .stat-card-val{color:var(--teal-mid);}
+.stat-card.gold   .stat-card-val{color:#C8860E;}
+.stat-card.blue   .stat-card-val{color:var(--blue);}
+.stat-card.sage   .stat-card-val{color:var(--sage);}
+.stat-card.red    .stat-card-val{color:var(--red);}
+.stat-card.purple .stat-card-val{color:var(--purple);}
+.stat-card.orange .stat-card-val{color:var(--orange);}
+.stat-card-sub{font-size:0.68rem;color:var(--text-soft);}
+
+/* PANEL */
+.panel{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden;}
+.panel-header{background:linear-gradient(90deg,var(--teal-dark),var(--teal-mid));padding:1.1rem 1.5rem;display:flex;align-items:center;gap:0.85rem;}
+.panel-header-icon{font-size:1.4rem;}
+.panel-header-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;color:var(--white);}
+.panel-header-sub{font-size:0.75rem;color:rgba(255,255,255,0.55);margin-top:1px;}
+.panel-body{padding:1.5rem;}
+
+/* SHARED */
+.section-title-bar{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.82rem;color:var(--text-mid);margin-bottom:0.85rem;display:flex;align-items:center;gap:0.5rem;}
+.section-title-bar::after{content:'';flex:1;height:1px;background:var(--warm-gray);}
+.info-card{background:var(--warm-gray);border-radius:10px;padding:1rem 1.25rem;}
+.info-card-label{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);margin-bottom:0.3rem;}
+.info-card-val{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--teal-dark);}
+.badge{display:inline-block;padding:0.2rem 0.55rem;border-radius:20px;font-size:0.65rem;font-weight:700;}
+.badge-green{background:#EAF7EF;color:var(--sage);}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-gold{background:var(--gold-light);color:#C8860E;}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+
+/* STUDENT TABLE */
+.student-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.student-table th{background:var(--teal-dark);color:white;padding:0.55rem 0.85rem;text-align:left;font-size:0.7rem;letter-spacing:0.05em;}
+.student-table td{padding:0.6rem 0.85rem;border-bottom:1px solid var(--warm-gray);vertical-align:middle;}
+.student-table tr:hover td{background:var(--warm-gray);}
+.progress-mini{display:flex;align-items:center;gap:0.5rem;}
+.progress-mini-bar{flex:1;height:5px;background:var(--sage-light);border-radius:999px;overflow:hidden;}
+.progress-mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal-mid),var(--sage));}
+.progress-mini-pct{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.72rem;color:var(--teal-mid);min-width:32px;text-align:right;}
+
+/* MATERI CARD */
+.materi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.materi-card{background:var(--warm-gray);border-radius:10px;padding:1.25rem;border:2px solid transparent;cursor:pointer;transition:all 0.2s;}
+.materi-card:hover{border-color:var(--teal-light);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.materi-icon{font-size:2rem;margin-bottom:0.75rem;}
+.materi-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;color:var(--text-dark);margin-bottom:0.3rem;}
+.materi-desc{font-size:0.75rem;color:var(--text-soft);line-height:1.5;margin-bottom:0.75rem;}
+.materi-btn{display:inline-flex;align-items:center;gap:0.35rem;background:var(--teal-mid);color:white;border:none;border-radius:6px;padding:0.4rem 0.85rem;font-size:0.72rem;font-weight:600;cursor:pointer;text-decoration:none;}
+.materi-count{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.72rem;color:var(--text-soft);margin-top:0.35rem;}
+
+/* KELAS CARD */
+.kelas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+.kelas-card{background:var(--warm-gray);border-radius:10px;overflow:hidden;}
+.kelas-card-header{padding:0.85rem 1rem;display:flex;align-items:center;justify-content:space-between;}
+.kelas-card-header.offline{background:linear-gradient(90deg,var(--teal-dark),var(--teal-mid));}
+.kelas-card-header.online{background:linear-gradient(90deg,#1a3a7a,var(--blue));}
+.kelas-card-header.prakarya{background:linear-gradient(90deg,#5a2d7a,var(--purple));}
+.kelas-card-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;color:white;}
+.kelas-card-sub{font-size:0.7rem;color:rgba(255,255,255,0.65);}
+.kelas-card-body{padding:1rem;}
+.kelas-row{display:flex;align-items:center;justify-content:space-between;padding:0.45rem 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:0.8rem;}
+.kelas-row:last-child{border-bottom:none;}
+.kelas-label{color:var(--text-soft);}
+.kelas-val{font-weight:600;color:var(--text-dark);}
+
+/* MONITOR TABLE */
+.monitor-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;}
+.filter-pill{background:var(--warm-gray);border:1px solid var(--sage-light);border-radius:20px;padding:0.3rem 0.75rem;font-size:0.72rem;color:var(--text-mid);cursor:pointer;transition:all 0.15s;}
+.filter-pill.active,.filter-pill:hover{background:var(--teal-mid);color:white;border-color:var(--teal-mid);}
+.filter-select{background:var(--white);border:1px solid var(--sage-light);color:var(--text-mid);padding:0.35rem 0.65rem;border-radius:8px;font-family:'Poppins',sans-serif;font-size:0.72rem;cursor:pointer;}
+
+/* MPLS CHECK */
+.mpls-student-card{background:var(--warm-gray);border-radius:10px;padding:1rem 1.25rem;margin-bottom:0.75rem;display:flex;align-items:center;gap:1rem;}
+.mpls-student-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal-mid),var(--sage));display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.8rem;color:white;flex-shrink:0;}
+.mpls-student-info{flex:1;}
+.mpls-student-name{font-weight:600;font-size:0.85rem;color:var(--text-dark);}
+.mpls-student-meta{font-size:0.72rem;color:var(--text-soft);}
+.mpls-steps{display:flex;gap:0.3rem;margin-left:auto;}
+.mpls-step{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;}
+.mpls-step.done{background:#EAF7EF;color:var(--sage);}
+.mpls-step.pending{background:var(--gold-light);color:#C8860E;}
+.mpls-step.empty{background:var(--warm-gray);color:var(--text-soft);border:1px solid var(--sage-light);}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">👩‍🏫</div>
+      <div>
+        <div class="sidebar-logo-text">PKBM Tanda Genap</div>
+        <div class="sidebar-logo-sub">Portal Tutor</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">SR</div>
+      <div>
+        <div class="sidebar-user-name">Siti Rahma</div>
+        <div class="sidebar-user-role">Tutor · Matematika & IPA</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Tugas Utama</div>
+    <div class="nav-item active" onclick="showPanel(0)" id="nav-0"><span class="nav-icon">🚩</span> Ketuntasan MPLS<span class="nav-badge" id="nbadge-0">3</span></div>
+    <div class="nav-item" onclick="showPanel(1)" id="nav-1"><span class="nav-icon">📦</span> Kelola Materi</div>
+
+    <div class="nav-section-label">Pengajaran</div>
+    <div class="nav-item" onclick="showPanel(2)" id="nav-2"><span class="nav-icon">🏫</span> Kelas Offline</div>
+    <div class="nav-item" onclick="showPanel(3)" id="nav-3"><span class="nav-icon">💻</span> Kelas Online</div>
+    <div class="nav-item" onclick="showPanel(4)" id="nav-4"><span class="nav-icon">🎨</span> Prakarya / Praktik</div>
+
+    <div class="nav-section-label">Monitoring</div>
+    <div class="nav-item" onclick="showPanel(5)" id="nav-5"><span class="nav-icon">📈</span> Progress Belajar<span class="nav-badge" id="nbadge-5">4</span></div>
+    <div class="nav-item" onclick="showPanel(6)" id="nav-6"><span class="nav-icon">📝</span> Progress Tugas<span class="nav-badge" id="nbadge-6">7</span></div>
+    <div class="nav-item" onclick="showPanel(7)" id="nav-7"><span class="nav-icon">🎯</span> Progress Asesmen</div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="logout-btn" onclick="goHome()"><span>🚪</span> Keluar</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Ketuntasan MPLS</div>
+      <div class="topbar-sub">Tahun Ajaran 2026–2027 · Semester Ganjil</div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-pill">📅 Senin, 18 Okt 2023</span>
+      <span class="topbar-pill gold">🌿 PKBM Tanda Genap</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- WELCOME -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-greeting">Selamat datang kembali 👋</div>
+        <div class="welcome-name">Halo, <span>Ibu Siti Rahma!</span></div>
+        <div class="welcome-sub">Anda mengajar 3 kelas aktif dengan total 68 peserta didik semester ini.</div>
+      </div>
+      <div class="welcome-stats">
+        <div class="welcome-stat"><div class="welcome-stat-val">68</div><div class="welcome-stat-label">Peserta Didik</div></div>
+        <div class="welcome-stat"><div class="welcome-stat-val">3</div><div class="welcome-stat-label">Kelas Aktif</div></div>
+        <div class="welcome-stat"><div class="welcome-stat-val">12</div><div class="welcome-stat-label">Materi Upload</div></div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS ROW 1 -->
+    <div class="stat-cards">
+      <div class="stat-card teal active" id="card-0" onclick="showPanel(0)">
+        <div class="stat-card-icon">🚩</div>
+        <div class="stat-card-label">Ketuntasan MPLS</div>
+        <div class="stat-card-val">65</div>
+        <div class="stat-card-sub">3 belum tuntas</div>
+      </div>
+      <div class="stat-card gold" id="card-1" onclick="showPanel(1)">
+        <div class="stat-card-icon">📦</div>
+        <div class="stat-card-label">Materi Tersedia</div>
+        <div class="stat-card-val">12</div>
+        <div class="stat-card-sub">Form, PPT, Audio, Video</div>
+      </div>
+      <div class="stat-card blue" id="card-2" onclick="showPanel(2)">
+        <div class="stat-card-icon">🏫</div>
+        <div class="stat-card-label">Kelas Offline</div>
+        <div class="stat-card-val">2</div>
+        <div class="stat-card-sub">Aktif minggu ini</div>
+      </div>
+      <div class="stat-card sage" id="card-3" onclick="showPanel(3)">
+        <div class="stat-card-icon">💻</div>
+        <div class="stat-card-label">Kelas Online</div>
+        <div class="stat-card-val">1</div>
+        <div class="stat-card-sub">Flexi Learning</div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS ROW 2 -->
+    <div class="stat-cards-2">
+      <div class="stat-card purple" id="card-4" onclick="showPanel(4)">
+        <div class="stat-card-icon">🎨</div>
+        <div class="stat-card-label">Prakarya / Praktik</div>
+        <div class="stat-card-val">1</div>
+        <div class="stat-card-sub">Jadwal Sabtu</div>
+      </div>
+      <div class="stat-card orange" id="card-5" onclick="showPanel(5)">
+        <div class="stat-card-icon">📈</div>
+        <div class="stat-card-label">Progress Belajar</div>
+        <div class="stat-card-val">72%</div>
+        <div class="stat-card-sub">Rata-rata kelas</div>
+      </div>
+      <div class="stat-card red" id="card-6" onclick="showPanel(6)">
+        <div class="stat-card-icon">📝</div>
+        <div class="stat-card-label">Tugas Belum Dinilai</div>
+        <div class="stat-card-val">7</div>
+        <div class="stat-card-sub">Perlu diperiksa</div>
+      </div>
+      <div class="stat-card blue" id="card-7" onclick="showPanel(7)">
+        <div class="stat-card-icon">🎯</div>
+        <div class="stat-card-label">Progress Asesmen</div>
+        <div class="stat-card-val">85%</div>
+        <div class="stat-card-sub">Di atas target</div>
+      </div>
+    </div>
+
+    <!-- CONTENT PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-header-icon" id="ph-icon">🚩</div>
+        <div>
+          <div class="panel-header-title" id="ph-title">Periksa Ketuntasan MPLS</div>
+          <div class="panel-header-sub" id="ph-sub">Status 5 tahap MPLS seluruh peserta didik</div>
+        </div>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const PANELS = [
+  { icon:'🚩', title:'Periksa Ketuntasan MPLS',              sub:'Status 5 tahap MPLS seluruh peserta didik',          render: renderMPLS },
+  { icon:'📦', title:'Kelola & Penyedia Materi Pembelajaran', sub:'Form, PPT, Audio, Video — upload & kelola materi',   render: renderMateri },
+  { icon:'🏫', title:'Pengajar di Kelas Offline',             sub:'Jadwal dan presensi kelas tatap muka',               render: renderOffline },
+  { icon:'💻', title:'Pengajar di Kelas Online',              sub:'Sesi virtual dan materi digital',                    render: renderOnline },
+  { icon:'🎨', title:'Pengajar Prakarya / Praktik Belajar',   sub:'Jadwal dan dokumentasi praktik',                    render: renderPrakarya },
+  { icon:'📈', title:'Monitor Progress Ketuntasan Belajar',   sub:'Progress membaca modul & ebook per peserta didik',   render: renderMonitorBelajar },
+  { icon:'📝', title:'Monitor Progress Ketuntasan Tugas',     sub:'Status pengumpulan dan penilaian tugas',             render: renderMonitorTugas },
+  { icon:'🎯', title:'Monitor Progress Ketuntasan Asesmen',   sub:'Hasil asesmen dan ketuntasan per peserta didik',     render: renderMonitorAsesmen },
+];
+
+var activePanel = 0;
+window.onload = function() {
+    var user = JSON.parse(localStorage.getItem('current-user') || 'null');
+    if (!user) {
+        window.location.href = 'login-tutor.html'; // change filename per dashboard
+        return;
+    }
+    showPanel(0);
+};
+
+function showPanel(i) {
+  activePanel = i;
+  for (var j = 0; j < 8; j++) {
+    var c = document.getElementById('card-' + j);
+    var n = document.getElementById('nav-'  + j);
+    if (c) c.classList.toggle('active', j === i);
+    if (n) n.classList.toggle('active', j === i);
+  }
+  var p = PANELS[i];
+  document.getElementById('ph-icon').textContent  = p.icon;
+  document.getElementById('ph-title').textContent = p.title;
+  document.getElementById('ph-sub').textContent   = p.sub;
+  document.getElementById('topbar-title').textContent = p.title;
+  document.getElementById('panel-body').innerHTML = '';
+  p.render(document.getElementById('panel-body'));
+}
+
+// ── DATA SISWA SAMPLE ──
+var SISWA = [
+  { nama:'Ahmad Fauzi',    kelas:'Paket A · Kelas 6', mpls:[1,1,1,1,0], progres:85, tugas:2, asesmen:90 },
+  { nama:'Budi Santoso',   kelas:'Paket A · Kelas 5', mpls:[1,1,1,0,0], progres:60, tugas:1, asesmen:75 },
+  { nama:'Citra Dewi',     kelas:'Paket B · Kelas 8', mpls:[1,1,1,1,1], progres:92, tugas:0, asesmen:88 },
+  { nama:'Diana Putri',    kelas:'Paket A · Kelas 6', mpls:[1,1,0,0,0], progres:45, tugas:3, asesmen:60 },
+  { nama:'Eko Prasetyo',   kelas:'Paket C · IPS',     mpls:[1,1,1,1,1], progres:78, tugas:0, asesmen:82 },
+  { nama:'Fitri Handayani',kelas:'Paket B · Kelas 7', mpls:[1,0,0,0,0], progres:30, tugas:4, asesmen:50 },
+  { nama:'Guntur Wibowo',  kelas:'Paket A · Kelas 4', mpls:[1,1,1,0,0], progres:55, tugas:2, asesmen:70 },
+  { nama:'Hani Susanti',   kelas:'Paket C · IPA',     mpls:[1,1,1,1,1], progres:95, tugas:0, asesmen:95 },
+];
+
+var MPLS_STEPS = ['Kalender','Lapor Diri','Analisis','Profil Guru','Simulasi'];
+var MATERI_TYPES = [
+  { icon:'📄', type:'Formulir / Form',   count:3, desc:'Google Form, lembar kerja digital',     color:'var(--teal-mid)' },
+  { icon:'📊', type:'Presentasi PPT',    count:5, desc:'Slide materi pembelajaran per topik',   color:'var(--blue)' },
+  { icon:'🎵', type:'Audio / Podcast',   count:2, desc:'Rekaman penjelasan materi audio',       color:'var(--purple)' },
+  { icon:'🎥', type:'Video Pembelajaran',count:4, desc:'Video tutorial dan demonstrasi',        color:'var(--red)' },
+  { icon:'📖', type:'Modul PDF',         count:6, desc:'Modul bacaan dan referensi digital',    color:'var(--orange)' },
+  { icon:'🔗', type:'Link Referensi',    count:8, desc:'Tautan ebook dan sumber belajar',       color:'var(--sage)' },
+];
+
+// ── RENDER FUNCTIONS ──
+
+function renderMPLS(body) {
+  var html = '<div class="section-title-bar">🚩 Status Ketuntasan MPLS Per Peserta Didik</div>'
+    + '<div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">'
+    + MPLS_STEPS.map(function(s, i) {
+        return '<span style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.25rem 0.65rem;background:var(--warm-gray);border-radius:20px;font-size:0.68rem;font-weight:600;color:var(--text-mid);">'
+          + '<span style="width:14px;height:14px;border-radius:3px;background:var(--teal-mid);display:inline-flex;align-items:center;justify-content:center;font-size:0.55rem;color:white;">' + (i+1) + '</span>'
+          + s + '</span>';
+      }).join('')
+    + '</div>';
+
+  SISWA.forEach(function(s) {
+    var done  = s.mpls.filter(function(x){ return x===1; }).length;
+    var total = s.mpls.length;
+    var pct   = Math.round((done/total)*100);
+    html += '<div class="mpls-student-card">'
+      + '<div class="mpls-student-avatar">' + s.nama.split(' ').map(function(w){return w[0];}).join('').slice(0,2) + '</div>'
+      + '<div class="mpls-student-info">'
+      +   '<div class="mpls-student-name">' + s.nama + '</div>'
+      +   '<div class="mpls-student-meta">' + s.kelas + ' · ' + done + '/' + total + ' tahap selesai</div>'
+      + '</div>'
+      + '<div style="margin:0 1rem;min-width:100px;">'
+      +   '<div style="font-family:Poppins,sans-serif;font-weight:700;font-size:0.78rem;color:' + (pct===100?'var(--sage)':pct>=60?'var(--gold)':'var(--red)') + ';margin-bottom:3px;">' + pct + '%</div>'
+      +   '<div style="height:4px;background:var(--sage-light);border-radius:999px;overflow:hidden;">'
+      +     '<div style="height:100%;width:' + pct + '%;background:' + (pct===100?'var(--sage)':pct>=60?'var(--gold)':'var(--red)') + ';border-radius:999px;"></div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="mpls-steps">'
+      + s.mpls.map(function(v, i) {
+          return '<div class="mpls-step ' + (v===1?'done':'pending') + '" title="' + MPLS_STEPS[i] + '">' + (v===1?'✓':(i+1)) + '</div>';
+        }).join('')
+      + '</div>'
+      + '</div>';
+  });
+
+  html += '<div style="margin-top:1rem;padding:0.75rem 1rem;background:var(--gold-light);border-radius:8px;font-size:0.78rem;color:var(--text-mid);">'
+    + '💡 <strong>Keterangan:</strong> ✓ = Tahap selesai · Angka = Belum diselesaikan. Hubungi peserta didik yang belum menyelesaikan tahap MPLS.'
+    + '</div>';
+
+  body.innerHTML = html;
+}
+
+function renderMateri(body) {
+  var html = '<div class="section-title-bar">📦 Jenis Materi Tersedia</div>'
+    + '<div class="materi-grid">'
+    + MATERI_TYPES.map(function(m) {
+        return '<div class="materi-card">'
+          + '<div class="materi-icon">' + m.icon + '</div>'
+          + '<div class="materi-title">' + m.type + '</div>'
+          + '<div class="materi-desc">' + m.desc + '</div>'
+          + '<div style="display:flex;align-items:center;justify-content:space-between;">'
+          +   '<button class="materi-btn" onclick="alert(\'Fitur upload \' + \'' + m.type + '\' segera hadir\')">+ Upload</button>'
+          +   '<span class="materi-count">' + m.count + ' file</span>'
+          + '</div>'
+          + '</div>';
+      }).join('')
+    + '</div>'
+    + '<div class="section-title-bar" style="margin-top:1.5rem;">📋 Materi Terbaru Diupload</div>'
+    + '<table class="student-table"><thead><tr><th>Nama Materi</th><th>Tipe</th><th>Kelas</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>'
+    + [
+        { nama:'Matematika Bab 3 — Pecahan', tipe:'📊 PPT', kelas:'Paket A', tgl:'17 Okt 2023', status:'Aktif' },
+        { nama:'IPA — Ekosistem Audio',      tipe:'🎵 Audio', kelas:'Paket A', tgl:'15 Okt 2023', status:'Aktif' },
+        { nama:'Latihan Soal Matematika',    tipe:'📄 Form',  kelas:'Paket B', tgl:'12 Okt 2023', status:'Aktif' },
+        { nama:'Video Praktikum IPA',        tipe:'🎥 Video', kelas:'Paket A', tgl:'10 Okt 2023', status:'Aktif' },
+        { nama:'Modul Statistik Dasar',      tipe:'📖 PDF',   kelas:'Paket C', tgl:'08 Okt 2023', status:'Arsip' },
+      ].map(function(r) {
+        return '<tr><td><strong>' + r.nama + '</strong></td><td>' + r.tipe + '</td><td>' + r.kelas + '</td><td>' + r.tgl + '</td>'
+          + '<td><span class="badge ' + (r.status==='Aktif'?'badge-green':'badge-gold') + '">' + r.status + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+function mkKelasBody(rows) {
+  return rows.map(function(r) {
+    return '<div class="kelas-row"><span class="kelas-label">' + r[0] + '</span><span class="kelas-val">' + r[1] + '</span></div>';
+  }).join('');
+}
+
+function renderOffline(body) {
+  var html = '<div class="section-title-bar">🏫 Jadwal Kelas Tatap Muka</div>'
+    + '<div class="kelas-grid">'
+    + [
+        { nama:'Paket A · Kelas 5-6', lokasi:'Ciracas, Jaktim', hari:'Senin & Rabu', jam:'09.00–11.30', siswa:25, mapel:'Matematika & IPA', type:'offline' },
+        { nama:'Paket B · Kelas 8',   lokasi:'Cimanggis, Depok', hari:'Selasa & Kamis', jam:'13.00–15.30', siswa:28, mapel:'Matematika', type:'offline' },
+      ].map(function(k) {
+        return '<div class="kelas-card">'
+          + '<div class="kelas-card-header ' + k.type + '">'
+          +   '<div><div class="kelas-card-title">' + k.nama + '</div><div class="kelas-card-sub">' + k.lokasi + '</div></div>'
+          +   '<span style="background:rgba(255,255,255,0.2);color:white;border-radius:20px;padding:0.2rem 0.6rem;font-size:0.65rem;font-weight:700;">' + k.siswa + ' siswa</span>'
+          + '</div>'
+          + '<div class="kelas-card-body">'
+          + mkKelasBody([['Hari',k.hari],['Jam',k.jam],['Mata Pelajaran',k.mapel]])
+          + '<div style="margin-top:0.75rem;display:flex;gap:0.5rem;">'
+          +   '<button onclick="alert(\'Fitur presensi segera hadir\')" style="flex:1;padding:0.45rem;background:var(--teal-mid);color:white;border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">📋 Presensi</button>'
+          +   '<button onclick="alert(\'Fitur materi segera hadir\')" style="flex:1;padding:0.45rem;background:var(--warm-gray);color:var(--text-mid);border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">📦 Materi</button>'
+          + '</div>'
+          + '</div></div>';
+      }).join('')
+    + '</div>'
+    + '<div class="section-title-bar" style="margin-top:1.5rem;">📋 Presensi Terakhir</div>'
+    + '<table class="student-table"><thead><tr><th>Peserta Didik</th><th>Kelas</th><th>Sen 16/10</th><th>Rab 18/10</th><th>Kehadiran</th></tr></thead><tbody>'
+    + SISWA.slice(0,5).map(function(s) {
+        var h = [1,1,1,0,1][Math.floor(Math.random()*5)] ? '✓' : '✗';
+        return '<tr><td><strong>' + s.nama + '</strong></td><td>' + s.kelas + '</td>'
+          + '<td style="color:var(--sage);font-weight:700;">✓</td>'
+          + '<td style="color:' + (h==='✓'?'var(--sage)':'var(--red)') + ';font-weight:700;">' + h + '</td>'
+          + '<td><span class="badge badge-green">Hadir</span></td></tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+function renderOnline(body) {
+  var html = '<div class="section-title-bar">💻 Kelas Virtual & Flexi Learning</div>'
+    + '<div class="kelas-grid">'
+    + '<div class="kelas-card">'
+    +   '<div class="kelas-card-header online"><div><div class="kelas-card-title">Flexi Learning — Semua Paket</div><div class="kelas-card-sub">Mandiri dari rumah</div></div><span style="background:rgba(255,255,255,0.2);color:white;border-radius:20px;padding:0.2rem 0.6rem;font-size:0.65rem;font-weight:700;">42 siswa</span></div>'
+    +   '<div class="kelas-card-body">'
+    +   mkKelasBody([['Mode','Async + Sync'],['Platform','Google Meet / Classroom'],['Jadwal Sync','Jumat 15.00–16.00'],['Mata Pelajaran','Matematika & IPA']])
+    +   '<div style="margin-top:0.75rem;display:flex;gap:0.5rem;">'
+    +     '<button onclick="alert(\'Fitur segera hadir\')" style="flex:1;padding:0.45rem;background:var(--blue);color:white;border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">📹 Mulai Sesi</button>'
+    +     '<button onclick="alert(\'Fitur segera hadir\')" style="flex:1;padding:0.45rem;background:var(--warm-gray);color:var(--text-mid);border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">📦 Materi</button>'
+    +   '</div>'
+    +   '</div></div>'
+    + '</div>'
+    + '<div class="section-title-bar" style="margin-top:1.5rem;">📊 Aktivitas Online Peserta Didik</div>'
+    + '<table class="student-table"><thead><tr><th>Peserta Didik</th><th>Login Terakhir</th><th>Modul Dibuka</th><th>Progress</th><th>Status</th></tr></thead><tbody>'
+    + SISWA.map(function(s) {
+        var days = Math.floor(Math.random()*7);
+        return '<tr><td><strong>' + s.nama + '</strong></td><td>' + (days===0?'Hari ini':days + ' hari lalu') + '</td>'
+          + '<td>' + Math.floor(s.progres/12) + '/8 modul</td>'
+          + '<td><div class="progress-mini"><div class="progress-mini-bar"><div class="progress-mini-fill" style="width:' + s.progres + '%"></div></div><div class="progress-mini-pct">' + s.progres + '%</div></div></td>'
+          + '<td><span class="badge ' + (days===0?'badge-green':days<=3?'badge-gold':'badge-red') + '">' + (days===0?'Aktif':days<=3?'Normal':'Perlu Perhatian') + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+function renderPrakarya(body) {
+  var html = '<div class="section-title-bar">🎨 Kelas Prakarya & Praktik Belajar</div>'
+    + '<div class="kelas-grid">'
+    + '<div class="kelas-card">'
+    +   '<div class="kelas-card-header prakarya"><div><div class="kelas-card-title">Prakarya — Paket A & B</div><div class="kelas-card-sub">Ciracas & Cimanggis</div></div><span style="background:rgba(255,255,255,0.2);color:white;border-radius:20px;padding:0.2rem 0.6rem;font-size:0.65rem;font-weight:700;">35 siswa</span></div>'
+    +   '<div class="kelas-card-body">'
+    +   mkKelasBody([['Hari','Sabtu'],['Jam','08.00–11.00'],['Lokasi','Bergantian per lokasi'],['Topik Aktif','Kerajinan Tangan — Daur Ulang']])
+    +   '<div style="margin-top:0.75rem;display:flex;gap:0.5rem;">'
+    +     '<button onclick="alert(\'Fitur segera hadir\')" style="flex:1;padding:0.45rem;background:var(--purple);color:white;border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">📋 Presensi</button>'
+    +     '<button onclick="alert(\'Fitur segera hadir\')" style="flex:1;padding:0.45rem;background:var(--warm-gray);color:var(--text-mid);border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">📸 Dokumentasi</button>'
+    +   '</div>'
+    +   '</div></div>'
+    + '</div>'
+    + '<div class="section-title-bar" style="margin-top:1.5rem;">📅 Topik Praktik Semester Ini</div>'
+    + '<table class="student-table"><thead><tr><th>Topik</th><th>Tanggal</th><th>Peserta</th><th>Status</th><th>Nilai Rata²</th></tr></thead><tbody>'
+    + [
+        { topik:'Kerajinan Kertas Daur Ulang', tgl:'07 Okt 2023', peserta:33, status:'Selesai', nilai:82 },
+        { topik:'Memasak Makanan Tradisional', tgl:'14 Okt 2023', peserta:30, status:'Selesai', nilai:88 },
+        { topik:'Kerajinan Tangan — Daur Ulang', tgl:'21 Okt 2023', peserta:35, status:'Mendatang', nilai:'-' },
+        { topik:'Pertanian Sederhana / Hidroponik', tgl:'28 Okt 2023', peserta:35, status:'Mendatang', nilai:'-' },
+      ].map(function(r) {
+        return '<tr><td><strong>' + r.topik + '</strong></td><td>' + r.tgl + '</td><td>' + r.peserta + '</td>'
+          + '<td><span class="badge ' + (r.status==='Selesai'?'badge-green':'badge-gold') + '">' + r.status + '</span></td>'
+          + '<td><strong>' + r.nilai + '</strong></td></tr>';
+      }).join('')
+    + '</tbody></table>';
+  body.innerHTML = html;
+}
+
+function renderMonitorBelajar(body) {
+  var html = '<div class="monitor-header">'
+    + '<div class="section-title-bar" style="margin:0;flex:1;">📈 Progress Ketuntasan Belajar Per Siswa</div>'
+    + '<select class="filter-select" onchange=""><option>Semua Kelas</option><option>Paket A</option><option>Paket B</option><option>Paket C</option></select>'
+    + '</div>'
+    + '<table class="student-table"><thead><tr><th>Peserta Didik</th><th>Kelas</th><th>Ebook Dibaca</th><th>Progress</th><th>Status</th></tr></thead><tbody>'
+    + SISWA.map(function(s) {
+        var read = Math.round(s.progres * 0.27);
+        return '<tr><td><strong>' + s.nama + '</strong></td><td>' + s.kelas + '</td>'
+          + '<td>' + read + '/27 buku</td>'
+          + '<td><div class="progress-mini"><div class="progress-mini-bar"><div class="progress-mini-fill" style="width:' + s.progres + '%"></div></div><div class="progress-mini-pct">' + s.progres + '%</div></div></td>'
+          + '<td><span class="badge ' + (s.progres>=80?'badge-green':s.progres>=60?'badge-gold':'badge-red') + '">' + (s.progres>=80?'Tuntas':s.progres>=60?'Cukup':'Perlu Bimbingan') + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table>'
+    + '<div style="margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">'
+    + [
+        { label:'Tuntas (≥80%)', count: SISWA.filter(function(s){return s.progres>=80;}).length, color:'var(--sage)', bg:'#EAF7EF' },
+        { label:'Cukup (60–79%)', count: SISWA.filter(function(s){return s.progres>=60&&s.progres<80;}).length, color:'#C8860E', bg:'var(--gold-light)' },
+        { label:'Perlu Bimbingan (<60%)', count: SISWA.filter(function(s){return s.progres<60;}).length, color:'var(--red)', bg:'var(--red-light)' },
+      ].map(function(r) {
+        return '<div style="background:' + r.bg + ';border-radius:10px;padding:1rem;text-align:center;">'
+          + '<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:1.75rem;color:' + r.color + ';">' + r.count + '</div>'
+          + '<div style="font-size:0.72rem;color:var(--text-mid);margin-top:3px;">' + r.label + '</div>'
+          + '</div>';
+      }).join('')
+    + '</div>';
+  body.innerHTML = html;
+}
+
+function renderMonitorTugas(body) {
+  var html = '<div class="monitor-header">'
+    + '<div class="section-title-bar" style="margin:0;flex:1;">📝 Progress Ketuntasan Tugas</div>'
+    + '<select class="filter-select"><option>Semua Mata Pelajaran</option><option>Matematika</option><option>IPA</option></select>'
+    + '</div>'
+    + '<table class="student-table"><thead><tr><th>Peserta Didik</th><th>Kelas</th><th>Tugas Selesai</th><th>Belum Dikumpul</th><th>Nilai Rata²</th><th>Status</th></tr></thead><tbody>'
+    + SISWA.map(function(s) {
+        var total = 5, done = total - s.tugas;
+        var nilai = Math.round(s.asesmen * 0.9 + Math.random()*5);
+        return '<tr><td><strong>' + s.nama + '</strong></td><td>' + s.kelas + '</td>'
+          + '<td>' + done + '/' + total + '</td>'
+          + '<td><span class="badge ' + (s.tugas===0?'badge-green':s.tugas<=2?'badge-gold':'badge-red') + '">' + s.tugas + ' tugas</span></td>'
+          + '<td><strong>' + nilai + '</strong></td>'
+          + '<td><span class="badge ' + (s.tugas===0?'badge-green':s.tugas<=2?'badge-gold':'badge-red') + '">' + (s.tugas===0?'Lengkap':s.tugas<=2?'Sebagian':'Perhatian') + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table>'
+    + '<div class="section-title-bar" style="margin-top:1.5rem;">📋 Daftar Tugas Belum Dinilai</div>'
+    + '<div style="display:flex;flex-direction:column;gap:0.6rem;">'
+    + [
+        { siswa:'Fitri Handayani', tugas:'Latihan Soal Matematika Bab 3', kumpul:'16 Okt 2023', mapel:'Matematika' },
+        { siswa:'Diana Putri',     tugas:'Rangkuman IPA — Ekosistem',     kumpul:'15 Okt 2023', mapel:'IPA' },
+        { siswa:'Budi Santoso',    tugas:'Tugas PKn — Wawancara Warga',   kumpul:'14 Okt 2023', mapel:'PKn' },
+      ].map(function(t) {
+        return '<div style="display:flex;align-items:center;gap:1rem;padding:0.85rem 1rem;background:var(--warm-gray);border-radius:10px;border-left:3px solid var(--gold);">'
+          + '<div style="flex:1;"><div style="font-weight:600;font-size:0.83rem;">' + t.tugas + '</div>'
+          + '<div style="font-size:0.72rem;color:var(--text-soft);">' + t.siswa + ' · ' + t.mapel + ' · Dikumpul: ' + t.kumpul + '</div></div>'
+          + '<button onclick="alert(\'Fitur nilai segera hadir\')" style="padding:0.4rem 0.85rem;background:var(--teal-mid);color:white;border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">Beri Nilai</button>'
+          + '</div>';
+      }).join('')
+    + '</div>';
+  body.innerHTML = html;
+}
+
+function renderMonitorAsesmen(body) {
+  var html = '<div class="monitor-header">'
+    + '<div class="section-title-bar" style="margin:0;flex:1;">🎯 Progress Ketuntasan Asesmen</div>'
+    + '<select class="filter-select"><option>Semua Asesmen</option><option>ATS</option><option>AAS</option><option>Diagnostik</option></select>'
+    + '</div>'
+    + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.25rem;">'
+    + [
+        { label:'Rata-rata Nilai', val:'82', color:'var(--teal-mid)' },
+        { label:'Di Atas KKM (75)', val: SISWA.filter(function(s){return s.asesmen>=75;}).length + '/' + SISWA.length, color:'var(--sage)' },
+        { label:'Perlu Remedial', val: SISWA.filter(function(s){return s.asesmen<75;}).length, color:'var(--red)' },
+      ].map(function(r) {
+        return '<div style="background:var(--warm-gray);border-radius:10px;padding:1rem;text-align:center;">'
+          + '<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:1.75rem;color:' + r.color + ';">' + r.val + '</div>'
+          + '<div style="font-size:0.72rem;color:var(--text-mid);margin-top:3px;">' + r.label + '</div>'
+          + '</div>';
+      }).join('')
+    + '</div>'
+    + '<table class="student-table"><thead><tr><th>Peserta Didik</th><th>Kelas</th><th>Diagnostik</th><th>ATS</th><th>Nilai Akhir</th><th>Ketuntasan</th></tr></thead><tbody>'
+    + SISWA.map(function(s) {
+        var diag = Math.round(s.asesmen * 0.9);
+        var ats  = Math.round(s.asesmen * 1.05);
+        return '<tr><td><strong>' + s.nama + '</strong></td><td>' + s.kelas + '</td>'
+          + '<td>' + diag + '</td><td>' + (ats > 100 ? 100 : ats) + '</td>'
+          + '<td><strong>' + s.asesmen + '</strong></td>'
+          + '<td><span class="badge ' + (s.asesmen>=75?'badge-green':'badge-red') + '">' + (s.asesmen>=75?'Tuntas':'Remedial') + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table>'
+    + '<div style="margin-top:1.25rem;padding:1rem 1.25rem;background:var(--gold-light);border-radius:10px;font-size:0.78rem;color:var(--text-mid);">'
+    + '📅 <strong>Jadwal Asesmen Berikutnya:</strong> AAS (Asesmen Akhir Semester) — 18 Desember 2023. Wajib hadir tatap muka.'
+    + '</div>';
+  body.innerHTML = html;
+}
+
+// ── GO HOME ──
+function goHome() {
+  localStorage.removeItem('current-user');
+    window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
